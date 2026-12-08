@@ -589,3 +589,594 @@ startGame();
 </script>
 </body>
 </html>
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; style-src 'unsafe-inline'; script-src 'unsafe-inline';">
+<title>Memory Game | 英語の神経衰弱 Web版</title>
+<meta name="robots" content="noindex,nofollow">
+<style>
+:root{color-scheme:dark;--ink:#f5f6ff;--muted:#b9c3e2;--line:#344169;--panel:#192343;--mint:#8af5d0;--dark:#111b37}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 8% 0%,#293064 0,transparent 48%),#101831;color:var(--ink);font:16px/1.5 system-ui,"Hiragino Sans",sans-serif;min-height:100vh}button,input,select,textarea{font:inherit;color:inherit}button,select,input[type=file]{cursor:pointer}button,select,input:not([type=checkbox]),textarea{border:1px solid var(--line);border-radius:12px;background:#111a34;padding:.6rem .85rem}button{min-height:44px;font-weight:700;touch-action:manipulation}button:hover:not(:disabled){border-color:#a4b4ff}button:disabled{opacity:.55;cursor:default}:focus-visible{outline:3px solid #ffe07e;outline-offset:3px}.primary{background:var(--mint);color:#112a2a;border-color:transparent}.wrap{width:min(1200px,100%);margin:auto;padding:clamp(14px,3vw,34px)}header,.bar,.tools,.formline,.heading{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header,.heading{justify-content:space-between}h1,h2,p{margin:0}h1{font-size:clamp(34px,6vw,64px);line-height:.96;letter-spacing:-.06em;font-weight:900}header p{color:var(--mint);margin-top:9px;font-weight:750}.bar,.status,.editbox{padding:12px 16px;background:var(--panel);border:1px solid var(--line);border-radius:16px}.bar{margin-top:22px}.formline{gap:6px}.formline label{color:var(--muted)}.bar .primary{margin-left:auto}.scores{display:grid;grid-template-columns:repeat(var(--teams),minmax(0,1fr));gap:9px;margin:12px 0}.score{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:6px 12px;min-height:54px;display:flex;align-items:center;gap:8px}.score.active{border-color:var(--mint);background:#21464b}.score span{overflow-wrap:anywhere}.score small{color:var(--mint);font-size:12px}.score strong{margin-left:auto;font-size:clamp(20px,3vw,31px)}.status{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;font-weight:750;min-height:51px}.status.good{color:var(--mint)}.status.miss{color:#ffbd94}#progress{white-space:nowrap;color:var(--muted);font-size:14px}.board{display:grid;grid-template-columns:repeat(var(--cols,4),minmax(0,1fr));gap:clamp(6px,1vw,12px);perspective:1200px}.card{container-type:inline-size;position:relative;height:clamp(85px,16vw,174px);padding:0;border:0;background:none;min-width:0}.board.dense .card{height:clamp(66px,12vw,132px)}.card:disabled{opacity:1}.flip,.face{position:absolute;inset:0;border-radius:clamp(9px,1.5vw,17px)}.flip{transform-style:preserve-3d;transition:transform .31s ease}.face{backface-visibility:hidden;-webkit-backface-visibility:hidden;display:grid;place-items:center}.back{background:repeating-linear-gradient(135deg,transparent 0 13px,#aabaee0d 13px 14px),linear-gradient(145deg,#4859ac,#263a78);border:1px solid #7489d7;box-shadow:inset 0 -4px #141e54}.card:hover:not(:disabled) .back{filter:brightness(1.15)}.back b{background:#171f5266;border:1px solid #a4b6ff66;border-radius:50%;width:2em;height:2em;display:grid;place-items:center;font-size:clamp(15px,3.8vw,29px)}.front{transform:rotateY(180deg);background:#f3f4ff;color:#172340;border:3px solid #aab9ff;overflow:hidden;padding:5px}.card.open .flip,.card.found .flip{transform:rotateY(180deg)}.card.found .front{background:#cdf9e9;border-color:#47dba6}.card.found{animation:pop .38s ease}.card.wrong{animation:shake .37s ease}.content{font-size:clamp(12px,11cqw,26px);line-height:1.2;overflow:auto;max-height:100%;width:100%;overflow-wrap:anywhere;white-space:pre-wrap;overscroll-behavior:contain}.content.long{font-size:clamp(11px,9cqw,20px)}.front img{width:100%;height:100%;min-height:0;object-fit:contain}.owner{position:absolute;top:0;right:0;padding:1px 6px;border-radius:0 10px 0 8px;background:#17604d;color:white;font-size:10px;max-width:70%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#effects{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:5}.confetti{position:absolute;top:48%;left:50%;width:9px;height:13px;background:var(--color);animation:fly .85s ease-out both}@keyframes fly{to{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}}@keyframes pop{50%{transform:scale(1.08)}}@keyframes shake{25%,75%{transform:translateX(4px)}50%{transform:translateX(-4px)}}
+dialog{background:#151f3d;color:var(--ink);border:1px solid var(--line);border-radius:19px;width:min(880px,96vw);max-height:92vh;padding:clamp(12px,3vw,24px)}dialog::backdrop{background:#080d23bd}.editbox{margin:13px 0}.editbox p,.note{color:var(--muted);margin:6px 0}.editbox textarea{width:100%;resize:vertical}.row{display:grid;grid-template-columns:30px minmax(0,1fr) minmax(0,1fr) auto;gap:8px;align-items:start;padding:9px 0;border-top:1px solid var(--line)}.row textarea{width:100%;resize:vertical}.row img{display:block;width:100%;height:62px;object-fit:contain;margin-bottom:4px}.row .side button{font-size:12px;padding:3px 8px}.row .remove{padding:5px 8px}.names{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.names input{width:min(150px,42vw)}#editorMsg{min-height:24px;color:#ffe07e}#deckInfo{color:var(--muted);font-size:14px}input[hidden],section[hidden]{display:none}#result{margin-top:12px;padding:16px;border-radius:16px;background:#245149;border:1px solid var(--mint);text-align:center;font-size:clamp(20px,4vw,36px);font-weight:900}
+@media(max-width:640px){.board{grid-template-columns:repeat(4,minmax(0,1fr))}.bar .primary{margin-left:0}.score{padding:4px 6px;gap:4px}.score small{display:none}.row{grid-template-columns:20px minmax(0,1fr) minmax(0,1fr) auto}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.confetti{display:none}}
+:fullscreen{overflow:auto}
+/* Keep the message centered even when the progress counter changes width. */
+.status {
+  display:grid;
+  grid-template-columns:minmax(84px,1fr) minmax(0,8fr) minmax(84px,1fr);
+  align-items:center;
+  column-gap:8px;
+  color:#ffe477;
+}
+#status {
+  grid-column:2;
+  text-align:center;
+  overflow-wrap:anywhere;
+  font-size:clamp(19px,2.6vw,32px);
+  font-weight:900;
+  line-height:1.3;
+}
+#progress { grid-column:3; justify-self:end; }
+@media(max-width:640px) {
+  .status { grid-template-columns:minmax(0,1fr); row-gap:4px; }
+  #status, #progress { grid-column:1; justify-self:center; }
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header>
+<div><h1>Memory Game</h1><p>英語の神経衰弱</p></div>
+<div class="tools"><button id="sound" type="button" aria-pressed="true">効果音 ON</button><button id="fullscreen" type="button">全画面</button><button id="editor" type="button">カード編集</button></div>
+</header>
+<div class="bar">
+<div class="formline"><label for="mode">対戦</label><select id="mode"><option value="pair">ペア対戦</option><option value="2">2チーム</option><option value="3">3チーム</option><option value="4">4チーム</option></select></div>
+<div class="formline"><label for="size">ペア数</label><select id="size"></select></div>
+<button id="namesOpen" type="button">名前・ルール</button>
+<span id="deckInfo"></span>
+<button id="start" class="primary" type="button">新しく始める</button>
+</div>
+<div id="scores" class="scores" aria-label="得点"></div>
+<div id="statusBox" class="status"><span id="status" role="status"></span><span id="progress"></span></div>
+<div id="board" class="board" aria-label="ゲーム盤"></div>
+<section id="result" hidden aria-label="対戦結果"></section>
+</main>
+<div id="effects" aria-hidden="true"></div>
+<dialog id="settingsDialog" aria-labelledby="settingsTitle">
+<div class="heading"><h2 id="settingsTitle">名前・ルール</h2><form method="dialog"><button>閉じる</button></form></div>
+<p class="note">現在選択している対戦モードの名前を入力します。</p>
+<div id="names" class="names"></div>
+<p class="note"><label><input id="extraTurn" type="checkbox" checked> 正解したら同じプレーヤー・チームが続ける</label></p>
+<p class="note">正解は1点です。設定は次のゲームから適用されます。</p>
+</dialog>
+<dialog id="editDialog" aria-labelledby="editTitle">
+<div class="heading"><h2 id="editTitle">カード編集</h2><button id="cancelEdit">閉じる</button></div>
+<div class="editbox">
+<strong>一括登録</strong>
+<p>Excelの2列を貼り付けるか、UTF-8のCSV・TSVを読み込みます。1行が1ペアです。1行目に「カードA」「カードB」の見出しを付けられます。各列に画像のファイル名を入れ、同じ名前の画像をまとめて選択できます。</p>
+<textarea id="bulk" rows="4" aria-label="一括登録データ" placeholder="I've already finished my homework.&#9;もう宿題を終えました。"></textarea>
+<div class="tools">
+<button id="loadTable">CSV・TSVを選択</button><button id="loadImages">画像をまとめて選択</button><span id="imageCount"></span>
+<label><input id="replace" type="checkbox"> 編集中のペアを置き換える</label>
+<button id="importBulk">一括登録する</button>
+</div>
+</div>
+<div class="heading"><strong id="rowsTitle"></strong><div class="tools"><button id="add">＋ ペア追加</button><button id="sample">見本に戻す</button></div></div>
+<div id="rows"></div>
+<div class="tools"><button id="backup">問題セットを書き出す</button><button id="restore">問題セットを読み込む</button><button id="save" class="primary">保存して閉じる</button></div>
+<p class="note">書き出したJSONには画像も含まれます。別の端末でも同じ問題セットを読み込めます。</p>
+<p id="editorMsg" role="status"></p>
+<input id="tableFile" type="file" accept=".csv,.tsv,.txt,text/plain,text/csv" hidden>
+<input id="imageFiles" type="file" accept="image/*" multiple hidden>
+<input id="backupFile" type="file" accept=".json,application/json" hidden>
+<input id="singleImage" type="file" accept="image/*" hidden>
+</dialog>
+<script>
+"use strict";
+const byId = id => document.getElementById(id);
+const listen = (id, action) => byId(id).addEventListener("click", action);
+const sample = [
+  ["I've already finished my homework.","もう宿題を終えました。"],
+  ["I've just cleaned my room.","ちょうど部屋を掃除したところです。"],
+  ["I've already eaten lunch.","もう昼食を食べました。"],
+  ["I've just washed the dishes.","ちょうどお皿を洗ったところです。"],
+  ["I've already packed my bag.","もうかばんに荷物を詰めました。"],
+  ["I've just sent the email.","ちょうどメールを送ったところです。"],
+  ["I've already read the book.","もうその本を読みました。"],
+  ["I've just fed the dog.","ちょうど犬にえさをあげたところです。"]
+].map(pair => pair.map(textCard));
+const storageKey = "classroom-memory-game-web-v1";
+const deckLimit = 120;
+let deck = sample, draft = [], soundOn = true, namesByMode = {};
+let imageBank = new Map(), chosenSide, imagePending = false, editorSession = 0;
+let game, timer, audioContext;
+
+function textCard(value = "") { return {kind:"text",value}; }
+function copyDeck(pairs) { return pairs.map(pair => pair.map(card => ({...card}))); }
+function validDeck(pairs) {
+  return Array.isArray(pairs) && pairs.length >= 2 && pairs.length <= deckLimit &&
+    pairs.every(pair => Array.isArray(pair) && pair.length === 2 && pair.every(card =>
+      card && typeof card.value === "string" && (card.kind === "text" && card.value.trim() ||
+      card.kind === "image" && /^data:image\/(?:jpeg|png|webp|gif);base64,[A-Za-z0-9+/=]+$/i.test(card.value))));
+}
+try {
+  const saved = JSON.parse(localStorage.getItem(storageKey));
+  if (validDeck(saved)) deck = saved;
+} catch {}
+function refreshSizes() {
+  const select = byId("size");
+  const previous = Number(select.value) || 8;
+  const max = Math.min(deck.length, 20);
+  select.replaceChildren(...Array.from({length:max-1}, (_, i) => new Option(String(i+2), String(i+2))));
+  select.value = Math.min(previous, max);
+  byId("deckInfo").textContent = "登録 " + deck.length + " ペア";
+}
+function teamCount() { return Number(byId("mode").value) || 2; }
+function teamName(i) {
+  const mode = byId("mode").value;
+  return namesByMode[mode]?.[i]?.trim() || (mode === "pair" ? "プレーヤー " : "チーム ") + "ABCD"[i];
+}
+function shuffle(items) {
+  for (let i=items.length-1; i>0; i--) {
+    const j = Math.floor(Math.random()*(i+1));
+    [items[i],items[j]] = [items[j],items[i]];
+  }
+  return items;
+}
+function playSound(type) {
+  if (!soundOn) return;
+  try {
+    const Context = window.AudioContext || window.webkitAudioContext;
+    if (!Context) return;
+    audioContext ||= new Context();
+    if (audioContext.state === "suspended") audioContext.resume().catch(()=>{});
+    const motifs = {flip:[440],match:[523,659,784,1047],miss:[247,165],win:[523,659,784,1047,784,1047,1319]};
+    motifs[type].forEach((pitch,i) => {
+      const oscillator=audioContext.createOscillator(), gain=audioContext.createGain();
+      const start=audioContext.currentTime + i*.085;
+      oscillator.type=type==="miss" ? "triangle" : "sine";
+      oscillator.frequency.value=pitch;
+      gain.gain.setValueAtTime(.0001,start);
+      gain.gain.exponentialRampToValueAtTime(type==="flip" ? .10 : .23,start+.018);
+      gain.gain.exponentialRampToValueAtTime(.0001,start+.23);
+      oscillator.connect(gain).connect(audioContext.destination);
+      oscillator.start(start);
+      oscillator.stop(start+.24);
+    });
+  } catch {}
+}
+function confetti(count) {
+  const layer = byId("effects");
+  const colors = ["#8af5d0","#ffe07e","#ff93cf","#8ea6ff","#ffad77"];
+  for (let i=0;i<count;i++) {
+    const piece=document.createElement("i");
+    piece.className="confetti";
+    piece.style.setProperty("--x", (Math.random()-.5)*Math.min(innerWidth,950)+"px");
+    piece.style.setProperty("--y", (Math.random()-.55)*innerHeight*.8+"px");
+    piece.style.setProperty("--r", (Math.random()-.5)*950+"deg");
+    piece.style.setProperty("--color",colors[i%colors.length]);
+    layer.append(piece);
+    setTimeout(()=>piece.remove(),900);
+  }
+}
+function describe(card) {return card.kind==="image" ? card.name || "画像" : card.value;}
+function startGame() {
+  clearTimeout(timer);
+  const total = Number(byId("size").value);
+  const board = byId("board");
+  game = {total,found:0,turn:0,first:null,locked:false,attempts:0,
+    extra:byId("extraTurn").checked,
+    teams:Array.from({length:teamCount()},(_,i)=>({name:teamName(i),score:0}))};
+  const cards = shuffle(shuffle([...deck]).slice(0,total)
+    .flatMap((pair,id)=>pair.map(card=>({card,id}))));
+  board.style.setProperty("--cols",total<=8?4:total<=12?6:total<=16?8:10);
+  board.classList.toggle("dense",total>8);
+  board.replaceChildren(...cards.map(({card,id}, index) => createCard(card,id,index)));
+  byId("result").hidden=true;
+  byId("effects").replaceChildren();
+  updateScore();
+  status(game.teams[0].name+"の番です。カードを2枚選ぼう！");
+}
+function createCard(card,id,index) {
+  const button = document.createElement("button");
+  button.type="button";
+  button.className="card";
+  button.innerHTML='<span class="flip"><span class="face back"><b></b></span><span class="face front"></span></span>';
+  button.querySelector("b").textContent=index+1;
+  const entry={button,card,id,index};
+  showCard(entry,false);
+  button.addEventListener("click",()=>choose(entry));
+  return button;
+}
+function showCard(entry, open) {
+  const {button,card,index}=entry;
+  const face=button.querySelector(".front");
+  face.replaceChildren();
+  button.classList.toggle("open",open);
+  button.setAttribute("aria-label", "カード "+(index+1)+(open ? " "+describe(card) : " 裏向き"));
+  if (!open) return;
+  const item=document.createElement(card.kind==="image"?"img":"span");
+  if (card.kind==="image") {
+    item.src=card.value;
+    item.alt=card.name||"カード画像";
+  } else {
+    item.className="content"+(card.value.length>40?" long":"");
+    item.textContent=card.value;
+  }
+  face.append(item);
+}
+function status(message, tone="") {
+  byId("status").textContent=message;
+  byId("statusBox").className="status "+tone;
+}
+function updateScore() {
+  const scores=byId("scores");
+  scores.style.setProperty("--teams",game.teams.length);
+  scores.replaceChildren(...game.teams.map(({name,score},i)=>{
+    const active=i===game.turn && game.found<game.total;
+    const item=document.createElement("div");
+    item.className="score"+(active?" active":"");
+    const label=document.createElement("span"), point=document.createElement("strong");
+    label.textContent=name;
+    point.textContent=score+" 点";
+    item.append(label);
+    if (active) {
+      const turn=document.createElement("small");
+      turn.textContent="手番";
+      item.append(turn);
+    }
+    item.append(point);
+    return item;
+  }));
+  byId("progress").textContent=game.found+" / "+game.total+" ペア";
+}
+function nextTurn() { game.turn=(game.turn+1)%game.teams.length; }
+function choose(entry) {
+  if (game.locked || entry.button.disabled || game.first===entry) return;
+  showCard(entry,true);
+  playSound("flip");
+  if (!game.first) {
+    game.first=entry;
+    status(game.teams[game.turn].name+"の番です。もう1枚選ぼう！");
+    return;
+  }
+  const first=game.first;
+  game.first=null;
+  game.attempts++;
+  game.locked=true;
+  if (first.id===entry.id) {
+    const winner=game.teams[game.turn];
+    winner.score++;
+    game.found++;
+    for (const match of [first,entry]) {
+      match.button.classList.add("found");
+      match.button.disabled=true;
+      const tag=document.createElement("span");
+      tag.className="owner";
+      tag.textContent=winner.name;
+      match.button.querySelector(".front").append(tag);
+    }
+    if (game.found===game.total) {
+      finishGame();
+      return;
+    }
+    playSound("match");
+    confetti(24);
+    if (!game.extra) nextTurn();
+    updateScore();
+    status("ペア成立！ +1点　"+game.teams[game.turn].name+"の番です。","good");
+    game.locked=false;
+    return;
+  }
+  playSound("miss");
+  [first,entry].forEach(({button})=>button.classList.add("wrong"));
+  status("ちがうペアでした。カードを覚えよう！","miss");
+  timer=setTimeout(()=>{
+    for (const mismatch of [first,entry]) {
+      mismatch.button.classList.remove("wrong");
+      showCard(mismatch,false);
+    }
+    nextTurn();
+    updateScore();
+    status(game.teams[game.turn].name+"の番です。");
+    game.locked=false;
+  },1250);
+}
+function finishGame() {
+  updateScore();
+  playSound("win");
+  confetti(90);
+  status("すべてのペアがそろいました！","good");
+  const high=Math.max(...game.teams.map(team=>team.score));
+  const winners=game.teams.filter(team=>team.score===high).map(team=>team.name);
+  byId("result").textContent=winners.length===game.teams.length
+    ? "引き分け！ 各 "+high+" 点"
+    : "🏆 "+winners.join("・")+(winners.length>1?"が同点優勝！ ":"の勝ち！ ")+high+" 点";
+  byId("result").hidden=false;
+}
+listen("start",()=>{if (!game.attempts && !game.first || game.found===game.total || confirm("得点をリセットして新しいゲームを始めますか？")) startGame();});
+listen("sound",()=>{
+  soundOn=!soundOn;
+  byId("sound").textContent="効果音 "+(soundOn?"ON":"OFF");
+  byId("sound").setAttribute("aria-pressed",String(soundOn));
+  if(soundOn) playSound("flip");
+});
+if (!document.fullscreenEnabled) byId("fullscreen").hidden=true;
+listen("fullscreen",async()=>{
+  try {
+    if(document.fullscreenElement) await document.exitFullscreen();
+    else await document.documentElement.requestFullscreen();
+  } catch {}
+});
+document.addEventListener("fullscreenchange",()=>{byId("fullscreen").textContent=document.fullscreenElement?"全画面を終了":"全画面";});
+listen("namesOpen",()=>{
+  const mode=byId("mode").value;
+  namesByMode[mode] ||= [];
+  byId("names").replaceChildren(...Array.from({length:teamCount()},(_,i)=>{
+    const input=document.createElement("input");
+    input.maxLength=20;
+    input.placeholder=(mode==="pair"?"プレーヤー ":"チーム ")+"ABCD"[i];
+    input.setAttribute("aria-label",input.placeholder+"の名前");
+    input.value=namesByMode[mode][i]||"";
+    input.addEventListener("input",()=>{namesByMode[mode][i]=input.value;});
+    return input;
+  }));
+  byId("settingsDialog").showModal();
+});
+</script>
+<script>
+function editorMessage(message="") { byId("editorMsg").textContent=message; }
+function renderRows() {
+  byId("rowsTitle").textContent="カード一覧 · "+draft.length+" ペア";
+  byId("rows").replaceChildren(...draft.map((pair,index)=>{
+    const row=document.createElement("div"), number=document.createElement("span");
+    row.className="row";
+    number.textContent=index+1;
+    row.append(number);
+    pair.forEach((card,side)=>{
+      const box=document.createElement("div");
+      box.className="side";
+      const label="ペア "+(index+1)+" カード "+(side+1);
+      if(card.kind==="image") {
+        const preview=document.createElement("img");
+        preview.src=card.value;
+        preview.alt=card.name||label;
+        box.append(preview);
+      } else {
+        const input=document.createElement("textarea");
+        input.rows=2;
+        input.placeholder=side===0 ? "カードA" : "カードB";
+        input.setAttribute("aria-label",label);
+        input.value=card.value;
+        input.addEventListener("input",()=>{card.value=input.value;});
+        box.append(input);
+      }
+      const image=document.createElement("button");
+      image.textContent=card.kind==="image"?"画像を変更":"画像を入れる";
+      image.addEventListener("click",()=>{
+        if (imagePending) return;
+        chosenSide={pair,side};
+        byId("singleImage").click();
+      });
+      box.append(image);
+      if (card.kind==="image") {
+        const clear=document.createElement("button");
+        clear.textContent="文にする";
+        clear.addEventListener("click",()=>{pair[side]=textCard();renderRows();});
+        box.append(clear);
+      }
+      row.append(box);
+    });
+    const remove=document.createElement("button");
+    remove.className="remove";
+    remove.textContent="削除";
+    remove.setAttribute("aria-label","ペア "+(index+1)+"を削除");
+    remove.addEventListener("click",()=>{draft.splice(index,1);renderRows();});
+    row.append(remove);
+    return row;
+  }));
+}
+listen("editor",()=>{
+  editorSession++;
+  draft=copyDeck(deck);
+  imageBank.clear();
+  byId("imageCount").textContent="";
+  byId("bulk").value="";
+  byId("replace").checked=false;
+  editorMessage();
+  renderRows();
+  byId("editDialog").showModal();
+});
+function closeEditor() {
+  if (JSON.stringify(draft)===JSON.stringify(deck) && !byId("bulk").value.trim() ||
+    confirm("編集を保存せずに閉じますか？")) byId("editDialog").close();
+}
+listen("cancelEdit",closeEditor);
+byId("editDialog").addEventListener("cancel",event=>{event.preventDefault();closeEditor();});
+listen("add",()=>{
+  if(draft.length>=deckLimit) return editorMessage("登録上限は "+deckLimit+" ペアです。");
+  draft.push([textCard(),textCard()]);
+  renderRows();
+  byId("rows").lastElementChild.querySelector("textarea").focus();
+});
+listen("sample",()=>{
+  if(!confirm("編集中のカードを現在完了の見本8ペアに置き換えますか？")) return;
+  draft=copyDeck(sample);
+  renderRows();
+  editorMessage();
+});
+function parseTable(raw) {
+  const source=raw.replace(/^\uFEFF/,"");
+  const delimiter=/^[^\r\n]*\t/.test(source)?"\t":",";
+  const rows=[];
+  let row=[], field="", quoted=false, closed=false;
+  function finishField(){row.push(field.trim());field="";closed=false;}
+  function finishRow(){finishField();if(row.some(Boolean)||row.length>1)rows.push(row);row=[];}
+  for(let i=0;i<source.length;i++) {
+    const char=source[i];
+    if (quoted) {
+      if(char==='"' && source[i+1]==='"'){field+='"';i++;}
+      else if(char==='"'){quoted=false;closed=true;}
+      else field+=char;
+    } else if(char===delimiter) finishField();
+    else if(char==="\r"||char==="\n"){
+      if(char==="\r"&&source[i+1]==="\n")i++;
+      finishRow();
+    } else if(char==='"'&&!field&&!closed) quoted=true;
+    else if(closed&&char.trim()) throw new Error("閉じ引用符のあとに区切りが必要です。");
+    else if(!closed) field+=char;
+  }
+  if(quoted) throw new Error("閉じていない引用符があります。");
+  finishRow();
+  if(rows[0]?.[0]==="カードA"&&rows[0]?.[1]==="カードB"&&rows[0].length===2)rows.shift();
+  if(!rows.length) throw new Error("登録する2列のデータを入力してください。");
+  return rows.map((cells,i)=>{
+    if(cells.length!==2||cells.some(cell=>!cell)) throw new Error("データ "+(i+1)+" 行目は、空欄のない2列にしてください。");
+    return cells.map(value=>{
+      const image=imageBank.get(value);
+      if(image) return {...image};
+      if(/^[^/\\]+\.(?:jpg|jpeg|png|gif|webp|heic|heif|bmp)$/i.test(value)) {
+        throw new Error("データ "+(i+1)+" 行目の画像「"+value+"」を選択してください。");
+      }
+      return textCard(value);
+    });
+  });
+}
+listen("loadTable",()=>byId("tableFile").click());
+byId("tableFile").addEventListener("change",async event=>{
+  const file=event.target.files[0], session=editorSession;
+  event.target.value="";
+  if(!file) return;
+  try {
+    const data=await file.text();
+    if(session!==editorSession || !byId("editDialog").open) return;
+    if(data.includes("\uFFFD")) throw new Error("CSV・TSVをUTF-8で保存してください。");
+    byId("bulk").value=data;
+    editorMessage("ファイルを読み込みました。「一括登録する」でカードに反映します。");
+  } catch(error) { if(session===editorSession) editorMessage(error.message); }
+});
+async function imageCard(file) {
+  const url=URL.createObjectURL(file);
+  try {
+    const source=new Image();
+    source.src=url;
+    await source.decode();
+    const ratio=Math.min(1,640/Math.max(source.naturalWidth,source.naturalHeight));
+    const canvas=document.createElement("canvas");
+    canvas.width=Math.max(1,Math.round(source.naturalWidth*ratio));
+    canvas.height=Math.max(1,Math.round(source.naturalHeight*ratio));
+    const context=canvas.getContext("2d");
+    context.fillStyle="#f3f4ff";
+    context.fillRect(0,0,canvas.width,canvas.height);
+    context.drawImage(source,0,0,canvas.width,canvas.height);
+    return {kind:"image",name:file.name,value:canvas.toDataURL("image/jpeg",.78)};
+  } catch { throw new Error("画像「"+file.name+"」を開けません。JPEGまたはPNGで試してください。"); }
+  finally { URL.revokeObjectURL(url); }
+}
+function setImagePending(busy) {
+  imagePending=busy;
+  for(const id of ["loadImages","importBulk","save","backup"]) byId(id).disabled=busy;
+}
+listen("loadImages",()=>byId("imageFiles").click());
+byId("imageFiles").addEventListener("change",async event=>{
+  const files=[...event.target.files], session=editorSession;
+  event.target.value="";
+  if(!files.length) return;
+  setImagePending(true);
+  editorMessage("画像を読み込み中です…");
+  try {
+    const pending=new Map();
+    for(const file of files){
+      if(pending.has(file.name)) throw new Error("同名の画像「"+file.name+"」があります。ファイル名を変えてください。");
+      pending.set(file.name,await imageCard(file));
+    }
+    if(session!==editorSession || !byId("editDialog").open) return;
+    for(const [name,card] of pending) imageBank.set(name,card);
+    byId("imageCount").textContent=imageBank.size+" 枚選択済み";
+    editorMessage("画像を読み込みました。表に画像のファイル名を入れて一括登録できます。");
+  } catch(error) {if(session===editorSession) editorMessage(error.message);}
+  finally {setImagePending(false);}
+});
+byId("singleImage").addEventListener("change",async event=>{
+  const file=event.target.files[0], target=chosenSide, session=editorSession;
+  event.target.value="";
+  if(!file||!target) return;
+  setImagePending(true);
+  try {
+    const card=await imageCard(file);
+    if(session!==editorSession || !byId("editDialog").open || !draft.includes(target.pair)) return;
+    target.pair[target.side]=card;
+    renderRows();
+    editorMessage();
+  } catch(error) {if(session===editorSession) editorMessage(error.message);}
+  finally {setImagePending(false);}
+});
+listen("importBulk",()=>{
+  try {
+    const incoming=parseTable(byId("bulk").value);
+    const replace=byId("replace").checked;
+    const next=replace ? incoming : [...draft,...incoming];
+    if(next.length>deckLimit) throw new Error("登録上限は "+deckLimit+" ペアです。");
+    if(replace && draft.length && !confirm("編集中のペアを一括登録データに置き換えますか？")) return;
+    draft=next;
+    renderRows();
+    byId("bulk").value="";
+    editorMessage(incoming.length+" ペアをカード一覧に反映しました。");
+  } catch(error) {editorMessage(error.message);}
+});
+function validatedDraft(){
+  if(!validDeck(draft)) throw new Error("両側に文か画像が入ったペアを2組以上用意してください。");
+  return copyDeck(draft);
+}
+listen("backup",()=>{
+  try {
+    const data={format:"classroom-memory-game",version:1,pairs:validatedDraft()};
+    const url=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:"application/json"}));
+    const link=document.createElement("a");
+    link.href=url;
+    link.download="Memory_Game_Cards.json";
+    link.click();
+    setTimeout(()=>URL.revokeObjectURL(url),2000);
+    editorMessage("問題セットを書き出しました。");
+  } catch(error) {editorMessage(error.message);}
+});
+listen("restore",()=>byId("backupFile").click());
+byId("backupFile").addEventListener("change",async event=>{
+  const file=event.target.files[0], session=editorSession;
+  event.target.value="";
+  if(!file)return;
+  try {
+    const data=JSON.parse(await file.text());
+    if(session!==editorSession || !byId("editDialog").open) return;
+    if(data?.format!=="classroom-memory-game"||data.version!==1||!validDeck(data.pairs)) {
+      throw new Error("このゲームから書き出した有効な問題セットを選んでください。");
+    }
+    if(draft.length&&!confirm("編集中のペアを読み込んだ問題セットに置き換えますか？"))return;
+    draft=copyDeck(data.pairs);
+    renderRows();
+    editorMessage(draft.length+" ペアを読み込みました。「保存して閉じる」で反映します。");
+  } catch(error) {if(session===editorSession) editorMessage(error instanceof SyntaxError?"JSONファイルを読み込めませんでした。":error.message);}
+});
+listen("save",()=>{
+  try {
+    const next=validatedDraft();
+    if (byId("bulk").value.trim() && !confirm("一括登録欄のデータが一覧に反映されていません。カード一覧の内容を保存しますか？")) return;
+    let persisted=true;
+    try {localStorage.setItem(storageKey,JSON.stringify(next));}
+    catch {persisted=false;}
+    deck=next;
+    refreshSizes();
+    byId("editDialog").close();
+    if (!game.first && !game.attempts || game.found===game.total) startGame();
+    if(!persisted) alert("この端末のブラウザに保存できませんでした。現在の画面では遊べます。次回も使うには「カード編集」の「問題セットを書き出す」で保存してください。");
+  } catch(error) {editorMessage(error.message);}
+});
+refreshSizes();
+startGame();
+</script>
+</body>
+</html>
