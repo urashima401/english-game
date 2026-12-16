@@ -1,193 +1,370 @@
 <!doctype html>
-<html lang="ja">
-<head>
+<html lang="ja"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#173b66">
-<meta name="description" content="iPadで使える英文の語順練習と、授業用ワークシート作成">
-<title>英語ならびかえチャレンジ Ver.9</title>
+<meta name="theme-color" content="#25194d">
+<meta name="description" content="英文の語順を練習できる生徒用アプリ">
+<title>英語ならびかえチャレンジ｜生徒用</title>
 <style>:root {
-  color-scheme:light; --bg:#f3f6fb; --card:#fff; --ink:#172033; --quiet:#526176; --line:#d8e0eb;
-  --navy:#173b66; --brand:#2563eb; --tint:#e8eef7; --tint-ink:#24364d; --green:#16834a; --gold:#f4b942;
-  font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,system-ui,sans-serif;
+  color-scheme: light;
+  --bg: #f5f3fb;
+  --card: #fff;
+  --ink: #27213e;
+  --quiet: #625b77;
+  --line: #e3deef;
+  --navy: #302354;
+  --brand: #5641c7;
+  --tint: #f0ebff;
+  --tint-ink: #463391;
+  --green: #13704f;
+  --gold: #df8a3d;
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, system-ui, sans-serif;
 }
-* {box-sizing:border-box}
-[hidden] {display:none!important}
-body {margin:0;background:var(--bg);color:var(--ink);line-height:1.55}
-button,input,select,textarea {font:inherit;color:inherit}
-button,select,summary,input[type=checkbox],input[type=range] {touch-action:manipulation}
-button {min-height:48px;padding:.62rem .95rem;border:1px solid transparent;border-radius:12px;cursor:pointer;font-weight:700;background:#f0f2f9;line-height:1.25}
-button:disabled {opacity:.48;cursor:default}
-button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,textarea:focus-visible {outline:3px solid var(--gold);outline-offset:3px}
-.primary {background:var(--brand);color:white}
-.secondary {background:var(--tint);color:var(--tint-ink)}
-.plain {background:transparent;color:var(--tint-ink)}
-.next {background:var(--green);color:white}
-button:not(:disabled):active {filter:brightness(.94)}
-.top {color:white;background:linear-gradient(120deg,#173b66,#2766a6)}
-.bar,main {width:min(100%,1128px);margin:0 auto;padding-inline:max(14px,env(safe-area-inset-left)) max(14px,env(safe-area-inset-right))}
-.bar {min-height:74px;display:flex;gap:.7rem;justify-content:space-between;align-items:center;padding-block:12px}
-h1 {font-size:clamp(1.24rem,3vw,1.875rem);line-height:1.25;margin:0}
-.subtitle {font-size:.88rem;margin:.25rem 0 0}
-.header-tools {display:flex;align-items:center;gap:.65rem;flex:none}
-.version {font-size:.86rem;white-space:nowrap;background:#ffffff25;padding:.24rem .65rem;border-radius:99px}
-#fullBtn {background:#ffffff25;color:white}
-main {padding-block:18px 2.2rem}
-.nav {display:flex;gap:8px;margin-bottom:1rem;overflow-wrap:anywhere}
-.nav button {background:#e4eaf3;color:#334155;padding-inline:clamp(.55rem,2.35vw,1rem)}
-.nav [aria-current=page] {background:var(--navy);color:white}
-.card {border:1px solid var(--line);border-radius:18px;background:var(--card);box-shadow:0 5px 18px #203b5c0d}
-.classroom {padding:clamp(.85rem,2.8vw,1.5rem)}
-.classroom-heading {display:flex;justify-content:space-between;align-items:center;gap:.55rem}
-.classroom-heading h2 {font-size:1.25rem}
-.setup {display:flex;align-items:end;gap:.8rem;padding:.65rem .9rem;margin:.7rem 0;background:#f7faff;border:1px solid #d6e1ef;border-radius:14px}
-.setup label:first-child {flex:1}
-.setup label:nth-child(2) {min-width:8rem}
-label {display:block;font-size:.91rem;font-weight:700}
-select,input:not([type=checkbox],[type=range],[type=file]),textarea {display:block;width:100%;padding:.53rem .72rem;min-height:46px;border:1px solid #cdd1e3;border-radius:9px;background:white;color:var(--ink);font-size:1rem;margin-top:.2rem}
-select {appearance:none;padding-right:1.9rem;background:white linear-gradient(45deg,transparent 50%,#526176 50%) right 16px center/5px 5px no-repeat;background-image:linear-gradient(45deg,transparent 50%,#526176 50%),linear-gradient(135deg,#526176 50%,transparent 50%);background-position:right 16px center,right 11px center;background-size:5px 5px;background-repeat:no-repeat}
-textarea {resize:vertical}
-.game {padding:clamp(.85rem,2.4vw,1.55rem);box-shadow:none}
-.board-label,.section-head {display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
-.tag {display:inline-block;background:#eaf3ff;color:#1e4d85;font-weight:700;font-size:.86rem;padding:.22rem .66rem;border-radius:99px;overflow-wrap:anywhere}
-.sr-only {position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
-#prompt {margin:.55rem 0 .15rem;font-size:clamp(1.19rem,3vw,1.7rem);font-weight:800;line-height:1.5;overflow-wrap:anywhere}
-.board-label h3 {font-size:.91rem;color:var(--quiet)}
-.board-label {min-height:40px}
-.bank-label {margin-top:.35rem;min-height:32px}
-.quiet,.message {color:var(--quiet);font-size:.92rem}
-.message {white-space:pre-line;margin:.3rem 0 0}
-.message:empty {display:none}
-.compact {font-size:.9rem;min-height:44px;padding:.25rem .65rem}
-.tiles {display:flex;align-content:flex-start;align-items:center;flex-wrap:wrap;gap:9px;padding:12px;border-radius:16px}
-.answer {min-height:92px;border:2px dashed #9db5d2;background:#f8fbff}
-.bank {min-height:66px;background:#f1f5f9}
-.tile {min-height:48px;max-width:100%;border:2px solid #9db6d3;box-shadow:0 2px 4px #193b5a12;background:white;color:var(--navy);font-size:clamp(1.05rem,2.2vw,1.31rem);font-weight:750;padding:.55rem .9rem;user-select:none;-webkit-user-select:none;overflow-wrap:anywhere}
-.tile.phrase {background:#fff7e6;border-color:#e6bd63;color:#6c4700}
-.tile[draggable=true] {cursor:grab}
-@media(hover:hover) {
-  .tile:not(:disabled):hover {transform:translateY(-1px);box-shadow:0 4px 10px #193b5a18}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--bg); color: var(--ink); line-height: 1.5; }
+h1, h2, h3, p { margin: 0; }
+h1 { font-size: clamp(1.17rem, 3.35vw, 2.16rem); line-height: 1.26; font-weight: 800; letter-spacing: .01em; }
+h2 { font-size: 1.25rem; }
+h3 { font-size: 1.04rem; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button, select, summary, input[type=checkbox], input[type=range] { touch-action: manipulation; }
+button {
+  min-height: 46px;
+  padding: .6rem .95rem;
+  border: 1px solid transparent;
+  border-radius: 11px;
+  cursor: pointer;
+  font-weight: 730;
+  background: var(--tint);
+  line-height: 1.3;
 }
-.feedback {margin-top:.7rem;padding:.75rem .9rem;border-radius:12px;font-weight:700;overflow-wrap:anywhere}
-.feedback:empty {margin:0;padding:0}
-.feedback.good {font-size:clamp(1.65rem,4.8vw,2.875rem);font-weight:900;text-align:center;padding:clamp(.6rem,1.65vw,1.4rem) .85rem;background:linear-gradient(135deg,#dcfce7,#bbf7d0);color:#14532d;border:3px solid #22a35a;border-radius:16px;box-shadow:0 8px 22px #16834a25;animation:great-pop .38s ease-out}
+button:disabled { opacity: .54; cursor: default; }
+button:not(:disabled):active { filter: brightness(.94); }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.primary { background: var(--brand); color: white; }
+.secondary { background: var(--tint); color: var(--tint-ink); }
+.plain { background: transparent; color: var(--tint-ink); }
+.next { background: var(--green); color: white; min-width: 8.2rem; }
+
+.top {
+  color: white;
+  background:
+    radial-gradient(ellipse at 82% 0%, #7a5ee179, transparent 53%),
+    linear-gradient(112deg, #25194d 17%, #422d85 77%, #513ba2);
+  border-bottom: 4px solid #a88cef;
+  overflow: hidden;
+  position: relative;
+}
+.top::after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  z-index: 0;
+  inset: 0 0 0 60%;
+  background: radial-gradient(circle, #ede7ff45 1.4px, transparent 2px) 0 0 / 18px 18px;
+  mask-image: linear-gradient(90deg, transparent, #000);
+}
+.bar, main {
+  width: min(100%, 1140px);
+  margin: 0 auto;
+  padding-inline: max(20px, env(safe-area-inset-left)) max(20px, env(safe-area-inset-right));
+}
+.bar {
+  min-height: 108px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: .85rem;
+  padding-block: .85rem;
+  position: relative;
+  z-index: 1;
+}
+.brand { display: flex; align-items: center; gap: 1.08rem; min-width: 0; }
+.brand-mark { width: 60px; height: 60px; flex: none; display: grid; place-items: center; position: relative; }
+.brand-mark::before {
+  content: "";
+  position: absolute;
+  inset: 5px 3px 5px 10px;
+  border-radius: 11px;
+  background: #9f85f3;
+  transform: rotate(12deg);
+}
+.brand-mark span {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 47px;
+  height: 48px;
+  border-radius: 10px;
+  background: #ffd39d;
+  color: #362257;
+  font-size: 1.55rem;
+  font-weight: 850;
+  transform: translateX(-4px) rotate(-11deg);
+  box-shadow: 0 3px 0 #cf9256;
+}
+.subtitle { color: #ece5ff; font-size: .96rem; margin-top: .34rem; }
+.header-tools { display: flex; align-items: center; gap: .65rem; flex: none; }
+.version { font-size: .86rem; white-space: nowrap; color: #eee7ff; font-weight: 700; }
+#fullBtn { color: white; background: #ffffff1c; border-color: #ffffff49; white-space: nowrap; }
+#fullBtn [aria-hidden] { margin-right: .15rem; }
+
+main { padding-block: 14px 2rem; }
+.nav { display: flex; width: fit-content; max-width: 100%; gap: .25rem; padding: 4px; margin-bottom: .8rem; border: 1px solid var(--line); border-radius: 14px; background: #ebe6f7; }
+.nav button { background: transparent; color: var(--navy); padding-inline: clamp(.56rem, 2.4vw, 1.15rem); }
+.nav [aria-current=page] { background: white; color: #4931b1; box-shadow: 0 2px 6px #412b6419; }
+.card { border: 1px solid var(--line); border-radius: 20px; background: var(--card); box-shadow: 0 7px 24px #2f1d5010; }
+.classroom { overflow: hidden; }
+.classroom-heading {
+  background: #fcfbff;
+  display: grid;
+  grid-template-columns: minmax(12rem, 1fr) minmax(0, 1.4fr);
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+  padding: .78rem clamp(.9rem, 2.5vw, 1.4rem);
+  gap: clamp(1rem, 4vw, 3rem);
+}
+.round-info { display: grid; gap: .45rem; }
+.round-label { display: flex; align-items: baseline; justify-content: space-between; gap: .6rem; }
+.round-label h2 { font-size: 1.08rem; }
+#progressText { font-size: .9rem; font-weight: 750; color: var(--tint-ink); white-space: nowrap; font-variant-numeric: tabular-nums; }
+#progress { appearance: none; display: block; width: 100%; height: 8px; border: 0; border-radius: 99px; background: #e9e3f8; color: var(--brand); }
+#progress::-webkit-progress-bar { background: #e9e3f8; border-radius: 99px; }
+#progress::-webkit-progress-value { background: linear-gradient(90deg, #7358e3, #5740c7); border-radius: 99px; }
+#progress::-moz-progress-bar { background: linear-gradient(90deg, #7358e3, #5740c7); border-radius: 99px; }
+.setup { display: flex; align-items: end; justify-content: flex-end; gap: .6rem; }
+.setup label:first-child { flex: 1; min-width: 0; }
+.setup label:nth-child(2) { flex: 0 1 9.5rem; min-width: 7rem; }
+#restart { border-color: var(--line); white-space: nowrap; }
+
+label { display: block; font-size: .9rem; font-weight: 720; }
+select, input:not([type=checkbox],[type=range],[type=file]), textarea {
+  display: block;
+  width: 100%;
+  padding: .53rem .72rem;
+  min-height: 46px;
+  border: 1px solid #d8d1e8;
+  border-radius: 9px;
+  background: white;
+  color: var(--ink);
+  font-size: 1rem;
+  margin-top: .2rem;
+}
+select {
+  appearance: none;
+  padding-right: 1.9rem;
+  background-image: linear-gradient(45deg, transparent 50%, #625b77 50%), linear-gradient(135deg, #625b77 50%, transparent 50%);
+  background-position: right 16px center, right 11px center;
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
+}
+textarea { resize: vertical; }
+
+.game { padding: clamp(.9rem, 2.5vw, 1.4rem); }
+.prompt-panel {
+  padding: .85rem clamp(.85rem, 2.5vw, 1.3rem);
+  margin-bottom: .28rem;
+  background: linear-gradient(110deg, #efe8ff, #f8f4ff 83%);
+  border: 1px solid #e5d9fd;
+  border-inline-start: 4px solid #8465df;
+  border-radius: 14px;
+}
+.tag { display: inline-block; background: #ede4ff; color: #4a358e; font-size: .875rem; font-weight: 750; padding: .15rem .62rem; border-radius: 99px; overflow-wrap: anywhere; }
+#promptPanel .tag { background: #e3d7fc; }
+#prompt { margin-top: .35rem; font-size: clamp(1.23rem, 2.6vw, 1.78rem); font-weight: 800; overflow-wrap: anywhere; }
+.board-label, .section-head { display: flex; align-items: center; justify-content: space-between; gap: .5rem; flex-wrap: wrap; }
+.board-label { min-height: 44px; }
+.board-label h3 { font-size: .94rem; }
+.bank-label { margin-top: .25rem; }
+.quiet, .message { color: var(--quiet); font-size: .92rem; }
+.message { white-space: pre-line; margin-top: .45rem; }
+.message:empty { display: none; }
+.compact { font-size: .89rem; min-height: 44px; padding: .24rem .6rem; }
+.tiles { display: flex; align-content: flex-start; align-items: center; flex-wrap: wrap; gap: 9px; padding: 10px 12px; border-radius: 13px; }
+.answer { min-height: 73px; border: 2px dashed #aa98d9; background: #fbf9ff; }
+.bank { min-height: 69px; background: #f0edf8; }
+.tile {
+  min-height: 48px;
+  max-width: 100%;
+  border: 1px solid #c1b2e6;
+  border-bottom-width: 3px;
+  background: white;
+  color: var(--navy);
+  font-size: clamp(1.11rem, 2.3vw, 1.41rem);
+  padding: .47rem .86rem;
+  font-weight: 750;
+  user-select: none;
+  -webkit-user-select: none;
+  overflow-wrap: anywhere;
+}
+.tile.phrase { background: #fff2de; border-color: #dbaf70; color: #694315; }
+.tile[draggable=true] { cursor: grab; }
+.tile:disabled { opacity: 1; }
+@media (hover:hover) {
+  .tile:not(:disabled):hover { transform: translateY(-2px); box-shadow: 0 4px 10px #31235420; }
+  .plain:not(:disabled):hover { background-color: var(--tint); }
+}
+.feedback { margin-top: .65rem; padding: .65rem .9rem; border-radius: 11px; font-weight: 730; overflow-wrap: anywhere; }
+.feedback:empty { margin: 0; padding: 0; }
+.feedback.good {
+  font-size: clamp(1.35rem, 3vw, 2.2rem);
+  font-weight: 850;
+  text-align: center;
+  padding: .55rem .85rem;
+  background: linear-gradient(120deg, #e4fbef, #d5f5e3);
+  color: #14543a;
+  border: 2px solid #58af83;
+  animation: great-pop .38s ease-out;
+}
 @keyframes great-pop {
-  0% {transform:scale(.88);opacity:.35}
-  70% {transform:scale(1.04)}
-  100% {transform:scale(1);opacity:1}
+  0% { transform: scale(.94); opacity: .35; }
+  70% { transform: scale(1.02); }
+  100% { transform: scale(1); opacity: 1; }
 }
-.feedback.try {background:#fff0ef;color:#a52f2a}
-.feedback.note {background:#eaf3ff;color:var(--navy)}
-.actions,.row {display:flex;gap:.55rem;align-items:center;flex-wrap:wrap}
-.actions {margin-top:.8rem}
-.game-footer {display:flex;gap:.55rem;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:.85rem}
-.stats {display:flex;gap:.6rem;flex-wrap:wrap}
-.stat {background:#f1f5f9;color:var(--quiet);font-size:.88rem;padding:.4rem .75rem;border-radius:12px;min-width:80px}
-.stat b {display:block;font-size:1.25rem;color:var(--ink)}
-#quizEnd {padding-block:1rem}
-.section-head {margin-bottom:.65rem}
-.teacher-grid,.studio-grid {display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:1rem;align-items:start}
-.stack,.fields {display:grid;gap:.65rem}
-.form {padding:1rem}
-.form label {margin-top:.8rem}
-.question-list {margin-bottom:.8rem}
-.question-item {display:flex;align-items:center;gap:.35rem;padding:.65rem 0;border-top:1px solid var(--line)}
-.question-item > div {flex:1;min-width:0;overflow-wrap:anywhere}
-.question-item button {padding-inline:.45rem;min-height:44px}
-.danger {color:#952c43;background:#ffeef1}
-.studio-grid {grid-template-columns:minmax(260px,330px) minmax(0,1fr)}
-.studio-controls {padding:.3rem .8rem .7rem}
-details {border-bottom:1px solid var(--line)}
-summary {cursor:pointer;min-height:48px;padding:.72rem .2rem;font-weight:750}
-details .fields {padding:.14rem .15rem .75rem}
-.fields.two {grid-template-columns:repeat(2,minmax(0,1fr));padding:0}
-.tick {display:flex;align-items:center;gap:.5rem;min-height:44px}
-input[type=checkbox] {width:21px;height:21px;accent-color:var(--brand);margin:0;flex:none}
-input[type=range] {display:block;width:100%;min-height:44px;accent-color:var(--brand);margin:0}
-#resetStudio {margin-top:.45rem}
-.export-bar {padding:.75rem;position:sticky;top:0;z-index:2}
-.export-info {display:flex;align-items:baseline;gap:.55rem;flex-wrap:wrap;margin-bottom:.45rem}
-.paper-tray {margin-top:.65rem;padding:clamp(.7rem,2vw,1.35rem);border-radius:16px;background:#e6e4df;min-height:100px}
-.sheet-preview {margin:0 auto 1rem;max-width:760px}
-.sheet-preview:last-child {margin-bottom:0}
-.sheet-preview canvas {display:block;width:100%;height:auto;background:white;box-shadow:0 3px 11px #1c224326}
-.sheet-preview figcaption {font-size:.87rem;text-align:center;color:var(--quiet);margin-top:.36rem}
-html:fullscreen,html:-webkit-full-screen {background:var(--bg);overflow:auto}
-body.presentation #nav,body.presentation .setup,body.presentation .subtitle {display:none}
-body.presentation main {max-width:1400px}
-body.presentation #prompt {font-size:clamp(1.62rem,4.25vw,3.4rem)}
-body.presentation .tile {font-size:clamp(1.38rem,3.1vw,2.35rem);min-height:56px}
-body.presentation .game {padding:clamp(1rem,3vw,2.1rem)}
-body.presentation .answer {min-height:110px}
-body.presentation .bank {min-height:84px}
-.confetti {position:fixed;inset:0;overflow:hidden;z-index:10;pointer-events:none}
-.confetti:empty {display:none}
-.confetti span {position:absolute;top:-14px;left:var(--left);width:8px;height:12px;border-radius:1px;background:var(--confetti-color);animation:confetti-fall var(--fall) var(--delay) ease-in both}
-.confetti span:nth-child(3n) {height:8px;border-radius:50%}
+.feedback.try { background: #fff0ef; color: #a02b29; }
+.feedback.note { background: #f1ecff; color: var(--navy); }
+.actions, .row { display: flex; gap: .55rem; align-items: center; flex-wrap: wrap; }
+.actions { margin-top: .72rem; }
+.game-footer { display: flex; gap: .65rem; align-items: center; justify-content: space-between; flex-wrap: wrap; border-top: 1px solid var(--line); padding-top: .72rem; margin-top: .85rem; }
+.stats { display: flex; gap: .5rem; flex-wrap: wrap; }
+.stat { display: flex; gap: .42rem; align-items: baseline; background: #f3effa; color: var(--quiet); font-size: .89rem; padding: .33rem .63rem; border-radius: 9px; }
+.stat b { color: var(--ink); font-size: 1.18rem; font-variant-numeric: tabular-nums; }
+#quizEnd { padding: clamp(1.2rem, 5vw, 3.2rem) .85rem; text-align: center; background: #f7f2ff; border-radius: 13px; }
+#quizEnd h2 { font-size: clamp(1.4rem, 3vw, 2rem); }
+#quizEnd p { margin-block: .5rem 1rem; }
+
+.section-head { margin-bottom: .65rem; }
+#storageStatus { margin-bottom: .7rem; }
+#teacherStatus { margin-bottom: .7rem; }
+.student-export { margin-bottom: 1rem; padding: clamp(.9rem, 2.5vw, 1.35rem); background: #fdfbff; border-inline-start: 4px solid #8465df; }
+.export-intro h3 { font-size: 1.22rem; margin-bottom: .18rem; }
+.export-fields { display: grid; grid-template-columns: minmax(0, 1fr) minmax(7rem, .45fr) auto auto; align-items: end; gap: .65rem; margin-top: .7rem; }
+#studentCount { justify-self: start; align-self: end; margin-bottom: .58rem; white-space: nowrap; }
+.teacher-grid, .studio-grid { display: grid; grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr); gap: 1rem; align-items: start; }
+.stack, .fields { display: grid; gap: .65rem; }
+.form { padding: 1rem; }
+.form label { margin-top: .78rem; }
+.form textarea { min-height: 3rem; }
+.form .quiet { margin-block: .45rem; }
+.question-list { margin-bottom: .8rem; }
+.question-item { display: flex; align-items: center; gap: .35rem; padding: .65rem 0; border-top: 1px solid var(--line); }
+.question-item > div { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.question-item button { padding-inline: .45rem; min-height: 44px; }
+.danger { color: #952c43; background: #ffeef1; }
+.studio-grid { grid-template-columns: minmax(260px, 330px) minmax(0, 1fr); }
+.studio-controls { padding: .3rem .8rem .7rem; }
+details { border-bottom: 1px solid var(--line); }
+summary { cursor: pointer; min-height: 48px; padding: .72rem .2rem; font-weight: 750; }
+details .fields { padding: .14rem .15rem .75rem; }
+.fields.two { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 0; }
+.tick { display: flex; align-items: center; gap: .5rem; min-height: 44px; }
+input[type=checkbox] { width: 21px; height: 21px; accent-color: var(--brand); margin: 0; flex: none; }
+input[type=range] { display: block; width: 100%; min-height: 44px; accent-color: var(--brand); margin: 0; }
+#resetStudio { margin-top: .45rem; }
+.export-bar { padding: .75rem; position: sticky; top: 0; z-index: 2; }
+.export-info { display: flex; align-items: baseline; gap: .55rem; flex-wrap: wrap; margin-bottom: .45rem; }
+.paper-tray { margin-top: .65rem; padding: clamp(.7rem, 2vw, 1.35rem); border-radius: 16px; background: #e7e1f0; min-height: 100px; }
+.sheet-preview { margin: 0 auto 1rem; max-width: 760px; }
+.sheet-preview:last-child { margin-bottom: 0; }
+.sheet-preview canvas { display: block; width: 100%; height: auto; background: white; box-shadow: 0 3px 11px #1c224326; }
+.sheet-preview figcaption { font-size: .87rem; text-align: center; color: var(--quiet); margin-top: .36rem; }
+
+html:fullscreen, html:-webkit-full-screen { background: var(--bg); overflow: auto; }
+body.presentation #nav, body.presentation .setup, body.presentation .subtitle { display: none; }
+body.presentation main { width: min(100%, 1400px); }
+body.presentation .classroom-heading { grid-template-columns: 1fr; }
+body.presentation #prompt { font-size: clamp(1.62rem, 4.25vw, 3.4rem); }
+body.presentation .tile { font-size: clamp(1.38rem, 3.1vw, 2.35rem); min-height: 56px; }
+body.presentation .answer { min-height: 84px; }
+body.presentation .bank { min-height: 76px; }
+.confetti { position: fixed; inset: 0; overflow: hidden; z-index: 10; pointer-events: none; }
+.confetti:empty { display: none; }
+.confetti span { position: absolute; top: -14px; left: var(--left); width: 8px; height: 12px; border-radius: 1px; background: var(--confetti-color); animation: confetti-fall var(--fall) var(--delay) ease-in both; }
+.confetti span:nth-child(3n) { height: 8px; border-radius: 50%; }
 @keyframes confetti-fall {
-  0% {transform:translate3d(0,-18px,0) rotate(0)}
-  82% {opacity:1}
-  100% {transform:translate3d(var(--drift),105vh,0) rotate(var(--spin));opacity:0}
+  0% { transform: translate3d(0, -18px, 0) rotate(0); }
+  82% { opacity: 1; }
+  100% { transform: translate3d(var(--drift), 105vh, 0) rotate(var(--spin)); opacity: 0; }
 }
-@media(prefers-reduced-motion:reduce) {
-  .feedback.good {animation:none}
-  .confetti {display:none}
+@media (prefers-reduced-motion:reduce) {
+  .feedback.good { animation: none; }
+  .confetti { display: none; }
 }
-#printPages {display:none}
-@media(max-width:680px) {
-  .teacher-grid,.studio-grid {grid-template-columns:minmax(0,1fr)}
-  .export-bar {position:static}
-  .version {display:none}
-  .setup {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.72fr);gap:.55rem}
-  .setup label:nth-child(2) {min-width:0}
-  .setup button {grid-column:1/-1}
+
+@media (max-width:760px) {
+  .classroom-heading { grid-template-columns: minmax(0, 1fr); gap: .65rem; }
+  .setup label:nth-child(2) { flex-basis: 10rem; }
+  .teacher-grid, .studio-grid { grid-template-columns: minmax(0, 1fr); }
+  .export-bar { position: static; }
+  .export-fields { grid-template-columns: minmax(0, 1fr) minmax(7rem, .65fr); }
+  #studentSave { justify-self: start; }
 }
-@media(max-width:400px) {
-  .bar {align-items:flex-start}
-  .subtitle {font-size:.78rem}
-  .tiles {padding:9px}
-  .actions button {padding-inline:.65rem}
+@media (max-width:520px) {
+  .bar, main { padding-inline: max(10px, env(safe-area-inset-left)) max(10px, env(safe-area-inset-right)); }
+  .bar { min-height: 88px; gap: .55rem; }
+  .brand { gap: .55rem; }
+  .brand-mark { width: 39px; height: 44px; }
+  .brand-mark span { width: 34px; height: 36px; font-size: 1.12rem; }
+  .brand-mark::before { inset: 6px 0 3px 7px; }
+  .header-tools { gap: .35rem; }
+  .version { display: none; }
+  #fullBtn { padding-inline: .5rem; font-size: .88rem; }
+  #fullBtn [aria-hidden] { display: none; }
+  .subtitle { font-size: .81rem; }
+  .setup { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .75fr); gap: .5rem; }
+  .setup label:nth-child(2) { min-width: 0; }
+  #restart { grid-column: 1/-1; justify-self: end; }
+  .tiles { padding: 8px; }
+  .actions button { padding-inline: .63rem; }
 }
-@media print {
-  body {background:white}
-  body > :not(#printPages) {display:none!important}
-  #printPages {display:block}
-  .printed-page {break-after:page;page-break-after:always}
-  .printed-page:last-child {break-after:auto;page-break-after:auto}
-  .printed-page canvas {display:block;width:100%;height:auto}
+
+@media (min-width:761px) and (max-height:820px) {
+  .bar { min-height: 86px; padding-block: .65rem; }
+  main { padding-top: 10px; }
+  .nav { margin-bottom: .55rem; }
+  .classroom-heading { padding-block: .6rem; }
+  .game { padding-block: .95rem; }
+  .prompt-panel { padding-block: .63rem; }
+  .answer { min-height: 68px; }
+  .game-footer { margin-top: .64rem; }
 }
 </style>
-<script type="text/javascript" nonce="3d4a69c3db5d4551901231ff4f0" src="//local.adguard.org?ts=1796516336910&amp;type=content-script&amp;dmn=chatgpt.com&amp;url=https%3A%2F%2Fchatgpt.com%2Fbackend-api%2Festuary%2Fcontent%3Fid%3Dfile_000000001434821182900d1ae478d3b6%26fn%3DEnglish_Reorder_Ver9_Offline.html%26cd%3Dattachment%26ts%3D499033%26p%3Dfs%26cid%3D1%26sig%3D59626ae7f08dc772758dc1bcabf42369a19ab183d8537ba572cc322983b7304c%26v%3D0&amp;app=com.google.Chrome&amp;css=2&amp;js=1&amp;rel=1&amp;rji=1&amp;sbe=1"></script><script type="text/javascript" nonce="3d4a69c3db5d4551901231ff4f0" src="//local.adguard.org?ts=1796516336910&amp;name=AdGuard%20Assistant&amp;name=AdGuard%20Extra&amp;type=user-script"></script></head>
+
+</head>
 <body>
 <header class="top">
   <div class="bar">
-        <div><h1>英語ならびかえチャレンジ</h1><p class="subtitle">単語や語句をタップして、英文を完成させよう！</p></div>
-    <div class="header-tools"><span class="version">Ver.9</span><button id="fullBtn" class="secondary"><span aria-hidden="true">⛶</span> <span id="fullLabel">全画面</span></button></div>
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true"><span>Aa</span></div>
+      <div><h1>英語ならびかえチャレンジ</h1><p class="subtitle">語句カードをタップして、英文を完成させよう。</p></div>
+    </div>
+    <div class="header-tools"><span class="version" id="version">生徒用</span><button id="fullBtn" aria-pressed="false"><span aria-hidden="true">⛶</span> <span id="fullLabel">全画面</span></button></div>
   </div>
 </header>
 <main>
-<nav aria-label="モード" class="nav" id="nav">
-  <button data-view="quiz" aria-current="page">生徒モード</button>
-  <button data-view="teacher">先生モード</button>
-  <button data-view="studio">印刷スタジオ</button>
-</nav>
+
 
 <section id="quiz" class="card classroom" aria-labelledby="quizHeading">
   <div class="classroom-heading">
-    <h2 id="quizHeading">問題にチャレンジ！</h2>
-    <span class="tag" id="progressText"></span>
+    <div class="round-info">
+      <div class="round-label"><h2 id="quizHeading">語順チャレンジ</h2><span id="progressText"></span></div>
+      <progress id="progress" max="1" value="0" aria-label="出題の進み具合"></progress>
+    </div>
+    <div class="setup">
+      <label id="quizSetField">問題セット<select id="quizSet"></select></label>
+      
+      <button id="restart" class="plain"><span aria-hidden="true">⟲</span> はじめから</button>
+    </div>
   </div>
-  <div class="setup">
-    <label>問題セット<select id="quizSet"></select></label>
-    <label>出題順<select id="quizOrder"><option value="seq">登録順</option><option value="random">ランダム</option></select></label>
-    <button id="restart" class="secondary">はじめから</button>
-  </div>
-  <div class="card game">
-    <span class="tag" id="quizTopic"></span>
-    <progress class="sr-only" id="progress" max="1" value="0" aria-label="出題の進み具合"></progress>
-    <div id="playArea">
+  <div class="game">
+    <div class="prompt-panel" id="promptPanel">
+      <span class="tag" id="quizTopic"></span>
       <h2 id="prompt"></h2>
-      <div class="board-label"><h3>完成した英文</h3><button class="plain compact" id="clearTiles">並べ直す</button></div>
+    </div>
+    <div id="playArea">
+      <div class="board-label"><h3>解答欄</h3><button class="plain compact" id="clearTiles">並べ直す</button></div>
       <div id="answer" class="tiles answer" aria-label="解答欄"></div>
       <div class="board-label bank-label"><h3>カード置き場</h3><span class="quiet">タップで追加・取り消し</span></div>
       <div id="bank" class="tiles bank" lang="en" aria-label="語句カード"></div>
@@ -198,7 +375,7 @@ body.presentation .bank {min-height:84px}
       </div>
       <div id="feedback" class="feedback" role="status"></div>
     </div>
-    <div id="quizEnd" hidden><h2 id="endTitle"></h2><p id="endText"></p><button class="primary" id="retry">もう一度</button></div>
+    <div id="quizEnd" hidden=""><h2 id="endTitle"></h2><p id="endText"></p><button class="primary" id="retry">もう一度</button></div>
     <div class="game-footer">
       <div class="stats"><div class="stat">正解 <b id="correct">0</b></div><div class="stat">挑戦 <b id="tries">0</b></div></div>
       <button class="next" id="next">次の問題</button>
@@ -206,168 +383,22 @@ body.presentation .bank {min-height:84px}
   </div>
 </section>
 
-<section id="teacher" hidden>
-  <div class="section-head"><h2>問題の作成・管理</h2><div class="row"><button class="secondary" id="importBtn">JSONを読み込む</button><button class="secondary" id="exportBtn">JSONを保存</button><input type="file" id="importFile" accept=".json,application/json" hidden></div></div>
-  <p class="quiet" id="storageStatus"></p>
-  <p id="teacherStatus" class="message" role="status"></p>
-  <div class="teacher-grid">
-    <div class="stack">
-      <form class="card form" id="editForm">
-        <h3 id="editTitle">問題を登録</h3>
-        <label>問題セット名<input id="editSet" placeholder="例：現在完了" maxlength="80"></label>
-        <label>日本語訳・問題文<textarea id="editJp" required rows="2" maxlength="400"></textarea></label>
-        <label>英文<textarea id="editEn" required rows="2" maxlength="800" spellcheck="false" placeholder="I | have | already | finished | my homework."></textarea></label>
-        <p class="quiet">単語や語句を縦棒「|」で区切ってください。</p>
-        <div class="row"><button type="submit" class="primary" id="saveQuestion">問題を登録</button><button type="button" class="plain" id="clearForm">入力をクリア</button></div>
-      </form>
-      <form class="card form" id="bulkForm">
-        <h3>一括登録</h3>
-        <label>問題セット名<input id="bulkSet" required maxlength="80"></label>
-        <label>問題テキスト<textarea id="bulkText" rows="5" required spellcheck="false" placeholder="私はもう昼食を食べました。 :: I | have | already | eaten | lunch."></textarea></label>
-        <p class="quiet">1行に1問。日本語訳と英文は「::」またはタブで区切ります。英文だけでも登録できます。</p>
-        <button type="submit" class="primary">一括登録</button>
-        <p id="bulkStatus" class="message" role="status"></p>
-      </form>
-    </div>
-    <div class="card form">
-      <div class="section-head"><h3>登録済みの問題</h3><span class="tag" id="questionCount"></span></div>
-      <div id="questionList" class="question-list"></div>
-      <button id="snapshotBtn" class="secondary">問題入りHTMLを保存</button>
-    </div>
-  </div>
-</section>
 
-<section id="studio" hidden>
-  <div class="section-head studio-head"><h2>印刷スタジオ</h2><span class="quiet">設定を変えるとプレビューが更新されます</span></div>
-  <div class="studio-grid">
-    <aside class="card studio-controls" aria-label="ワークシート設定">
-      <details open><summary>出題内容</summary><div class="fields">
-        <label>タイトル<input id="wsTitle" value="英語ならびかえチャレンジ" maxlength="100"></label>
-        <label>問題セット<select id="wsSet"></select></label>
-        <div class="fields two"><label>問題数<input type="number" id="wsCount" min="1" max="30" value="10" inputmode="numeric"></label>
-        <label>出題順<select id="wsOrder"><option value="seq">登録順</option><option value="random">ランダム</option></select></label></div>
-        <label class="tick"><input type="checkbox" id="wsJapanese" checked>日本語訳を載せる</label>
-        <label class="tick"><input type="checkbox" id="wsAnswers" checked>解答を付ける</label>
-        <label id="keyLabel">解答の配置<select id="keyPlace"><option value="separate">別ページ</option><option value="inline">問題の末尾</option></select></label>
-        <div class="row"><button class="secondary" id="drawAgain">問題を再抽選</button><button class="secondary" id="mixAgain">語句を再シャッフル</button></div>
-      </div></details>
-      <details><summary>用紙とレイアウト</summary><div class="fields">
-        <div class="fields two"><label>用紙<select id="paper"><option>A4</option><option>B5</option><option>B4</option><option>A3</option><option>Letter</option></select></label>
-        <label>向き<select id="orient"><option value="portrait">縦</option><option value="landscape">横</option></select></label></div>
-        <label>余白<select id="margin"><option value="14">標準</option><option value="8">狭い</option><option value="20">広い</option><option value="26">特大</option></select></label>
-        <label>文字サイズ <output id="scaleOut">100%</output><input type="range" id="scale" min="70" max="150" step="5" value="100"></label>
-        <label>問題の間隔 <output id="gapOut">6mm</output><input type="range" id="gap" min="2" max="14" value="6"></label>
-        <label>解答記入欄<select id="lines"><option value="1">1行</option><option value="2">2行</option></select></label>
-      </div></details>
-      <details><summary>文字と記入欄</summary><div class="fields">
-        <label>英語フォント<select id="enFont"><option>Arial</option><option>Times New Roman</option><option>Verdana</option><option>Courier New</option></select></label>
-        <label>日本語フォント<select id="jpFont"><option value="gothic">ゴシック体</option><option value="mincho">明朝体</option></select></label>
-        <label class="tick"><input type="checkbox" id="thick">文字を太くする</label>
-        <label class="tick"><input type="checkbox" id="names" checked>氏名・得点欄を載せる</label>
-        <label class="tick"><input type="checkbox" id="dated">日付を載せる</label>
-        <label class="tick"><input type="checkbox" id="lower">先頭の語句を小文字で始める</label>
-        <p class="quiet">小文字の設定は問題の語句に適用します。I は大文字のままです。</p>
-      </div></details>
-      <button id="resetStudio" class="plain">設定を初期値に戻す</button>
-    </aside>
-    <div class="preview-pane">
-      <div class="card export-bar">
-        <div class="export-info"><h3>プレビュー</h3><span id="previewCount" class="quiet"></span></div>
-        <div class="row">
-          <button class="primary" id="pdfBtn">PDFを保存</button>
-          <button class="secondary" id="wordBtn">Wordを保存</button>
-          <button class="plain" id="printBtn">印刷</button>
-          <button class="plain" id="htmlBtn">印刷用HTML</button>
-        </div>
-        <p id="exportStatus" class="message" role="status"></p>
-      </div>
-      <div class="paper-tray" id="preview" aria-label="ワークシートのプレビュー"></div>
-    </div>
-  </div>
-</section>
+
+
 </main>
-<style id="pageStyle"></style>
-<div id="printPages" aria-hidden="true"></div>
+
+
 <audio id="correctAudio" preload="auto" src="data:audio/mpeg;base64,SUQzAwAAAAAPdlRQRTEAAAAVAAAB//5PAHQAbwBMAG8AZwBpAGMAAABUSVQyAAAANwAAAf/+UQB1AGkAegAtAEQAaQBuAGcAXwBEAG8AbgBnADAANAAtADEAKABTAGgAbwByAHQAKQAAAFRBTEIAAAAbAAAB//5PAHQAbwBMAG8AZwBpAGMALQBTAEUAAABDT01NAAAADAAAAWVuZ//+AAD//gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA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9oHRkibL6A9o6BYgCMEAAAAFvJspqL1HQESAYwQAAABVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjk5LjVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuOTkuNVVVVVVVVVVVVVVVVVVVVf/7MGT7gdGDJsrgGGjaCcAI8gAAAQVcmy2oAHogVI1jRACN4lVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy45OS41VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjk5Lv/7IGT6ATE0JsfgD1FADAAIwQAAAAP8XyOgPOWAGoBjVBAABDVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuOTkuNVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/+xBk/IHw1RfGygA8kBWgGMUEAAABtCEfACykIAiAI0AAAARVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy45OS41VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/7EGTfD/ASAEcAAAAIAAAP8AAAAQAAAf4AAAAgAAA/wAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjk5LjVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//sQRN2P8AAAf4AAAAgAAA/wAAABAAAB/gAAACAAAD/AAAAEVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuOTkuNVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/+xBk3Y/wAAB/gAAACAAAD/AAAAEAAAH+AAAAIAAAP8AAAARVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy45OS41VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/7EGTdj/AAAH+AAAAIAAAP8AAAAQAAAf4AAAAgAAA/wAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjk5LjVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//sQZN2P8AAAf4AAAAgAAA/wAAABAAAB/gAAACAAAD/AAAAEVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuOTkuNVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/+xBk3Y/wAAB/gAAACAAAD/AAAAEAAAH+AAAAIAAAP8AAAARVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy45OS41VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/7EGTdj/AAAH+AAAAIAAAP8AAAAQAAAf4AAAAgAAA/wAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjk5LjVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//sQZN2P8AAAf4AAAAgAAA/wAAABAAAB/gAAACAAAD/AAAAEVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuOTkuNVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/+xBE3Y/wAAB/gAAACAAAD/AAAAEAAAH+AAAAIAAAP8AAAARVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy45OS41VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/7EGTdj/AAAH+AAAAIAAAP8AAAAQAAAf4AAAAgAAA/wAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjk5LjVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//sQZN2P8AAAf4AAAAgAAA/wAAABAAAB/gAAACAAAD/AAAAEVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuOTkuNVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/+xBk3Y/wAAB/gAAACAAAD/AAAAEAAAH+AAAAIAAAP8AAAARVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy45OS41VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/7EGTdj/AAAH+AAAAIAAAP8AAAAQAAAf4AAAAgAAA/wAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjk5LjVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//sQZN2P8AAAf4AAAAgAAA/wAAABAAAB/gAAACAAAD/AAAAEVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuOTkuNVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/+xBE3Y/wAAB/gAAACAAAD/AAAAEAAAH+AAAAIAAAP8AAAARVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy45OS41VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/7EGTdj/AAAH+AAAAIAAAP8AAAAQAAAf4AAAAgAAA/wAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//sQZN2P8AAAf4AAAAgAAA/wAAABAAAB/gAAACAAAD/AAAAEVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/+xBE3Y/wAAB/gAAACAAAD/AAAAEAAAH+AAAAIAAAP8AAAARVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/7EGTdj/AAAH+AAAAIAAAP8AAAAQAAAf4AAAAgAAA/wAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//sQZN2P8AAAf4AAAAgAAA/wAAABAAAB/gAAACAAAD/AAAAEVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/+xBk3Y/wAAB/gAAACAAAD/AAAAEAAAH+AAAAIAAAP8AAAARVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/7EETdj/AAAH+AAAAIAAAP8AAAAQAAAaQAAAAgAAA0gAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV"></audio>
 <div id="confetti" class="confetti" aria-hidden="true"></div>
+<script type="application/json" id="practiceData">{"questions":[{"set":"現在完了","jp":"私はもう宿題を終えました。","parts":["I","have","already","finished","my","homework."]},{"set":"現在完了","jp":"彼女はもう昼食を食べました。","parts":["She","has","already","eaten","lunch."]},{"set":"現在完了","jp":"私たちはちょうど教室を掃除したところです。","parts":["We","have","just","cleaned","our","classroom."]},{"set":"現在完了","jp":"あなたはもうその本を読み終えましたか。","parts":["Have","you","finished","the","book","yet?"]},{"set":"現在完了","jp":"私はまだそのメールを送っていません。","parts":["I","have","not","sent","the","email","yet."]},{"set":"現在完了","jp":"私はまだエッセイを書いていません。","parts":["I","have","not","written","my","essay","yet."]},{"set":"現在完了","jp":"私の兄〔弟〕はまだスマートフォンを見つけていません。","parts":["My","brother","has","not","found","his","smartphone","yet."]},{"set":"現在完了","jp":"あなたはもうスマートフォンを見つけましたか。","parts":["Have","you","found","your","smartphone","yet?"]},{"set":"現在完了","jp":"はい，見つけました。","parts":["Yes,","I","have."]},{"set":"現在完了","jp":"いいえ，見つけていません。","parts":["No,","I","haven't."]}],"order":"seq"}</script>
 <script>'use strict';
 
-const embeddedData = null;
 const $ = id => document.getElementById(id);
-const templateHtml = document.documentElement.outerHTML;
-const storageKey = embeddedData
-  ? 'english-reorder-snapshot-' + JSON.stringify(embeddedData).split('').reduce((hash, c) => (Math.imul(hash, 31) + c.charCodeAt(0)) | 0, 0)
-  : 'english-reorder-v9';
-const samples = [
-  {set:'現在完了',jp:'私はもう宿題を終えました。',parts:['I','have','already','finished','my homework.']},
-  {set:'現在完了',jp:'彼女はもう昼食を食べました。',parts:['She','has','already','eaten','lunch.']},
-  {set:'現在完了',jp:'私たちはちょうど教室を掃除したところです。',parts:['We','have','just','cleaned','our classroom.']},
-  {set:'現在完了',jp:'あなたはもうその本を読み終えましたか。',parts:['Have','you','finished','the book','yet?']},
-  {set:'現在完了',jp:'私はまだそのメールを送っていません。',parts:['I','have not','sent','the email','yet.']},
-  {set:'基本文',jp:'私は医者になりたいです。',parts:['I','want to be','a doctor.']},
-  {set:'基本文',jp:'彼女は毎日英語を勉強します。',parts:['She','studies','English','every day.']},
-  {set:'不定詞',jp:'私は何か食べるものがほしいです。',parts:['I','want','something','to eat.']},
-  {set:'動名詞',jp:'私の趣味は本を読むことです。',parts:['My hobby','is','reading books.']},
-  {set:'接続詞',jp:'もし明日晴れなら、私たちは公園へ行きます。',parts:['If it is sunny tomorrow,','we','will go','to the park.']}
-];
-const defaultSet = '未分類';
-const genericPrompt = '英文を完成させましょう。';
-
-function normalizeData(value) {
-  if (!Array.isArray(value)) throw Error('問題の一覧がありません。');
-  return value.map((q, i) => {
-    if (!q || typeof q.jp !== 'string' || !q.jp.trim() || !Array.isArray(q.parts) ||
-        q.parts.length < 2 || q.parts.some(p => typeof p !== 'string' || !p.trim())) {
-      throw Error((i + 1) + '問目の形式を確認してください。');
-    }
-    return {
-      set: typeof q.set === 'string' && q.set.trim() ? q.set.trim() : defaultSet,
-      jp: q.jp.trim(),
-      parts: q.parts.map(p => p.trim())
-    };
-  });
-}
-
-let storageOK = true;
-function readQuestions() {
-  try {
-    const raw = localStorage.getItem(storageKey) || (!embeddedData && localStorage.getItem('english-reorder-v1'));
-    if (raw) return normalizeData(JSON.parse(raw));
-  } catch (e) { storageOK = false; }
-  return embeddedData || samples;
-}
-let questions = readQuestions();
-let view = 'quiz';
+const practiceData = JSON.parse($('practiceData').textContent);
+let questions = practiceData?.questions ?? [];
 let round = [], index = 0, placed = [], bank = [], solved = new Set(), tries = 0, revealed = false;
-let editIndex = -1;
-let studioReady = false;
 
-function storeQuestions() {
-  try {
-    localStorage.setItem(storageKey, JSON.stringify(questions));
-    storageOK = true;
-  } catch (e) { storageOK = false; }
-  updateStorage();
-}
-function updateStorage() {
-  $('storageStatus').textContent = storageOK
-    ? '追加した問題はこのブラウザーに保存されます。Ver.8の問題や別の端末の問題はJSONで読み込めます。'
-    : '端末内に問題を保存できませんでした。閉じる前にJSONを保存してください。';
-}
-function download(content, mime, filename) {
-  const blob = content instanceof Blob && content.type === mime ? content : new Blob([content], { type:mime });
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement('a');
-  link.href = url;
-  link.download = filename;
-  document.body.append(link);
-  link.click();
-  link.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 60000);
-}
-function safeTitle(s) {
-  return s.replace(/[\\/:*?"<>|\u0000-\u001f]/g, '_').trim().slice(0, 70) || 'ワークシート';
-}
 function shuffle(items) {
   const result = [...items];
   for (let i = result.length - 1; i > 0; i--) {
@@ -384,19 +415,20 @@ function shuffledCards(items, textOf) {
   }
   return mixed;
 }
-function refreshSets() {
+function fillSets(select) {
   const sets = [...new Set(questions.map(q => q.set))];
-  for (const select of [$('quizSet'), $('wsSet')]) {
-    const before = select.value;
-    select.replaceChildren(new Option('すべての問題', ''), ...sets.map(set => new Option(set,set)));
-    if (sets.includes(before)) select.value = before;
-  }
+  const before = select.value;
+  const options = sets.map(set => new Option(set, set));
+  options.unshift(new Option('すべての問題', ''));
+  select.replaceChildren(...options);
+  if (sets.includes(before)) select.value = before;
 }
 function filtered(set) { return questions.filter(q => !set || q.set === set); }
 function activeQuestion() { return round[index]; }
 function startRound() {
   const filteredQuestions = filtered($('quizSet').value);
-  round = $('quizOrder').value === 'random' ? shuffle(filteredQuestions) : filteredQuestions;
+  const order = practiceData?.order ?? $('quizOrder').value;
+  round = order === 'random' ? shuffle(filteredQuestions) : filteredQuestions;
   index = 0;
   tries = 0;
   solved = new Set();
@@ -408,7 +440,7 @@ function loadQuestion() {
   bank = q ? shuffledCards(q.parts.map((text,id) => ({id,text})), t => t.text) : [];
   revealed = false;
   feedback();
-  $('playArea').hidden = $('next').hidden = !q;
+  $('playArea').hidden = $('next').hidden = $('promptPanel').hidden = !q;
   clearConfetti();
   $('quizEnd').hidden = Boolean(q);
   $('retry').hidden = !round.length;
@@ -424,7 +456,7 @@ function loadQuestion() {
     renderTiles();
   } else {
     $('endTitle').textContent = round.length ? 'チャレンジ終了' : '問題がありません';
-    $('endText').textContent = round.length ? round.length + '問中 ' + solved.size + '問正解しました。' : '問題管理から問題を登録してください。';
+    $('endText').textContent = round.length ? round.length + '問中 ' + solved.size + '問正解しました。' : practiceData ? 'この練習ファイルには問題が入っていません。' : '先生モードで問題を登録してください。';
   }
 }
 function feedback(text = '', kind = '') {
@@ -529,31 +561,9 @@ $('reveal').onclick = () => {
   feedback('正しい英文を表示しました。','note');
 };
 $('next').onclick = () => { if (activeQuestion()) { index++; loadQuestion(); } };
-$('retry').onclick = $('restart').onclick = $('quizSet').onchange = $('quizOrder').onchange = startRound;
+$('retry').onclick = $('restart').onclick = $('quizSet').onchange = startRound;
+$('quizOrder')?.addEventListener('change', startRound);
 
-function showView(name) {
-  clearConfetti();
-  view = name;
-  for (const button of $('nav').querySelectorAll('button')) {
-    if (button.dataset.view === name) button.setAttribute('aria-current','page');
-    else button.removeAttribute('aria-current');
-  }
-  for (const id of ['quiz','teacher','studio']) $(id).hidden = id !== name;
-  if (name === 'teacher') renderList();
-  if (name === 'studio') {
-    if (!studioReady) {
-      $('wsSet').value = $('quizSet').value;
-      $('wsOrder').value = $('quizOrder').value;
-    }
-    if (!studioReady || studioDataChanged) chooseWorksheet();
-    studioReady = true;
-  }
-  window.scrollTo(0,0);
-}
-$('nav').onclick = event => {
-  const name = event.target.closest('button')?.dataset.view;
-  if (name) showView(name);
-};
 let presentationFallback = false;
 function nativeFullscreen() { return document.fullscreenElement || document.webkitFullscreenElement; }
 function fullUpdate() {
@@ -573,7 +583,6 @@ async function toggleFullscreen() {
     try { await exit?.call(document); } finally { fullUpdate(); }
     return;
   }
-  if (view !== 'quiz') showView('quiz');
   const root = document.documentElement;
   try {
     const enter = root.requestFullscreen || root.webkitRequestFullscreen;
@@ -590,115 +599,14 @@ document.addEventListener('keydown',event => {
   if (event.key === 'Escape' && presentationFallback) toggleFullscreen();
 });
 
-function renderList() {
-  $('questionCount').textContent = questions.length + ' 問';
-  $('questionList').replaceChildren();
-  questions.forEach((q,i) => {
-    const item = document.createElement('article'), description = document.createElement('div');
-    const title = document.createElement('strong'), details = document.createElement('div');
-    item.className = 'question-item';
-    title.textContent = q.jp;
-    details.className = 'quiet';
-    details.textContent = q.set + ' ／ ' + q.parts.join(' | ');
-    description.append(title,details);
-    const edit = document.createElement('button'), remove = document.createElement('button');
-    edit.textContent = '編集';
-    edit.className = 'secondary';
-    edit.onclick = () => {
-      editIndex = i;
-      $('editTitle').textContent = '問題を編集';
-      $('editSet').value = q.set;
-      $('editJp').value = q.jp;
-      $('editEn').value = q.parts.join(' | ');
-      $('saveQuestion').textContent = '変更を保存';
-      $('editForm').scrollIntoView({block:'start'});
-      $('editJp').focus();
-    };
-    remove.textContent = '削除';
-    remove.className = 'danger';
-    remove.onclick = () => {
-      if (!confirm('この問題を削除しますか？')) return;
-      questions = questions.filter((_,j) => j !== i);
-      clearEdit();
-      updateQuestions('問題を削除しました。');
-    };
-    item.append(description,edit,remove);
-    $('questionList').append(item);
+if (practiceData) {
+  document.addEventListener('DOMContentLoaded', () => {
+    fillSets($('quizSet'));
+    $('quizSetField').hidden = $('quizSet').options.length < 3;
+    startRound();
+    fullUpdate();
   });
 }
-function clearEdit() {
-  editIndex = -1;
-  $('editForm').reset();
-  $('editTitle').textContent = $('saveQuestion').textContent = '問題を登録';
-}
-function updateQuestions(message) {
-  storeQuestions();
-  $('teacherStatus').textContent = message;
-  studioDataChanged = true;
-  refreshSets();
-  renderList();
-  startRound();
-}
-function splitParts(raw) {
-  const parts = raw.split(/[|｜]/).map(p => p.trim());
-  return parts.length >= 2 && parts.every(Boolean) ? parts : null;
-}
-$('clearForm').onclick = clearEdit;
-$('editForm').onsubmit = event => {
-  event.preventDefault();
-  const jp = $('editJp').value.trim(), parts = splitParts($('editEn').value);
-  if (!jp || !parts) {
-    $('teacherStatus').textContent = '問題文と、「|」で2つ以上に区切った英文を入力してください。';
-    return;
-  }
-  const question = {set:$('editSet').value.trim() || defaultSet,jp,parts};
-  const changed = editIndex >= 0;
-  questions = changed ? questions.map((q,i) => i === editIndex ? question : q) : [...questions,question];
-  clearEdit();
-  updateQuestions(changed ? '変更を保存しました。' : '1問を登録しました。');
-};
-$('bulkForm').onsubmit = event => {
-  event.preventDefault();
-  const set = $('bulkSet').value.trim(), added = [], errors = [];
-  $('bulkText').value.split(/\r?\n/).forEach((line,i) => {
-    if (!line.trim()) return;
-    const separator = line.match(/\t|::/);
-    const jp = separator ? line.slice(0,separator.index).trim() : '';
-    const en = separator ? line.slice(separator.index + separator[0].length) : line;
-    const parts = splitParts(en);
-    if (parts) added.push({set,jp:jp || genericPrompt,parts});
-    else errors.push((i + 1) + '行目の英文を「|」で区切ってください。');
-  });
-  if (!set || errors.length || !added.length) {
-    $('bulkStatus').textContent = !set ? '問題セット名を入力してください。' : (errors.join('\n') || '問題を入力してください。');
-    return;
-  }
-  questions = [...questions,...added];
-  $('bulkText').value = '';
-  $('bulkStatus').textContent = added.length + '問を登録しました。';
-  updateQuestions('');
-};
-$('exportBtn').onclick = () => download(JSON.stringify(questions,null,2),'application/json','英語ならびかえ-問題データ.json');
-$('snapshotBtn').onclick = () => {
-  const json = JSON.stringify(questions).replace(/</g,'\\u003c').replace(/>/g,'\\u003e');
-  const html = templateHtml.replace('const embeddedData = null;',() => 'const embeddedData = ' + json + ';');
-  download('<!doctype html>\n' + html,'text/html;charset=utf-8','英語ならびかえ-問題入り.html');
-};
-$('importBtn').onclick = () => $('importFile').click();
-$('importFile').onchange = async event => {
-  const [file] = event.target.files;
-  if (!file) return;
-  try {
-    const incoming = normalizeData(JSON.parse(await file.text()));
-    if (confirm('現在の問題を読み込んだ ' + incoming.length + ' 問で置き換えますか？')) {
-      questions = incoming;
-      clearEdit();
-      updateQuestions(incoming.length + '問を読み込みました。');
-    }
-  } catch (e) {
-    $('teacherStatus').textContent = '問題データを読み込めませんでした。JSONの形式を確認してください。';
-  } finally { event.target.value = ''; }
-};
 
 let tapAudioContext;
 let confettiTimer;
@@ -753,393 +661,6 @@ function celebrate() {
   $('confetti').append(pieces);
   confettiTimer = setTimeout(clearConfetti,2300);
 }
-
-const defaultTitle = '英語ならびかえチャレンジ';
-const papers = {A4:[210,297],B5:[182,257],B4:[257,364],A3:[297,420],Letter:[215.9,279.4]};
-const fieldIds = ['wsTitle','wsCount','wsOrder','wsJapanese','wsAnswers','keyPlace','paper','orient','margin','scale','gap','lines','enFont','jpFont','thick','names','dated','lower'];
-const defaults = fieldIds.map(id => [id,$(id).value,$(id).checked]);
-const exportButtons = ['pdfBtn','wordBtn','printBtn','htmlBtn'];
-const mm = 72 / 25.4;
-const utf8 = new TextEncoder();
-let selectedQuestions = [], mixedQuestions = [], worksheet = null, layout = null, studioDataChanged = true;
-let previewFrame = 0;
-
-function lowerFirst(text) {
-  const [first] = text.split(/\s+/);
-  return /^I(?:$|['’])/.test(first) ? text : text.replace(/^[A-Z]/,c => c.toLowerCase());
-}
-function sentence(parts) {
-  return parts.join(' ').replace(/\s+([,.!?;:%)\]])/g,'$1').replace(/([(\[])\s+/g,'$1');
-}
-function mixWorksheet() {
-  mixedQuestions = selectedQuestions.map(q => {
-    const parts = [...q.parts];
-    const last = parts.length - 1;
-    const punctuation = parts[last].match(/[.!?]+$/)?.[0] || '';
-    if (punctuation) {
-      parts[last] = parts[last].slice(0,-punctuation.length).trim();
-      if (!parts[last]) parts.pop();
-    }
-    if ($('lower').checked && parts.length) parts[0] = lowerFirst(parts[0]);
-    const mixed = shuffledCards(parts, p => p);
-    return {
-      jp:q.jp,
-      words:'（ ' + mixed.join(' / ') + ' ）' + punctuation,
-      answer:sentence(q.parts)
-    };
-  });
-}
-function chooseWorksheet(redraw = false) {
-  const available = filtered($('wsSet').value);
-  const n = Number($('wsCount').value);
-  studioDataChanged = false;
-  $('exportStatus').textContent = '';
-  if (!Number.isInteger(n) || n < 1 || n > 30 || !available.length) {
-    selectedQuestions = [];
-    mixedQuestions = [];
-    const message = available.length ? '問題数は1〜30の整数で入力してください。' : 'このセットには問題がありません。';
-    previewWorksheet(message);
-    return;
-  }
-  const ordered = redraw || $('wsOrder').value === 'random' ? shuffle(available) : available;
-  selectedQuestions = ordered.slice(0,n);
-  mixWorksheet();
-  previewWorksheet();
-}
-function currentWorksheet() {
-  const [w,h] = papers[$('paper').value];
-  const landscape = $('orient').value === 'landscape';
-  const japanese = $('jpFont').value;
-  return {
-    title:$('wsTitle').value.trim() || defaultTitle,
-    rows:mixedQuestions, includeJapanese:$('wsJapanese').checked,
-    key:$('wsAnswers').checked, separate:$('keyPlace').value === 'separate',
-    names:$('names').checked ? '氏名 ____________________　　得点 ______ / ' + mixedQuestions.length : '',
-    date:$('dated').checked ? new Intl.DateTimeFormat('ja-JP',{dateStyle:'long'}).format(new Date()) : '',
-    instruction:'語句を正しい順番に並べ、英文を書きましょう。',
-    width:(landscape ? h : w) * mm, height:(landscape ? w : h) * mm,
-    landscape, margin:Number($('margin').value) * mm, size:12 * Number($('scale').value) / 100,
-    gap:Number($('gap').value) * mm, lines:Number($('lines').value), bold:$('thick').checked,
-    en:$('enFont').value,
-    jp:japanese === 'gothic' ? 'Yu Gothic' : 'Yu Mincho',
-    jpStack:japanese === 'gothic'
-      ? '"Yu Gothic","Hiragino Sans","Meiryo","Noto Sans CJK JP",sans-serif'
-      : '"Yu Mincho","Hiragino Mincho ProN","Noto Serif CJK JP",serif'
-  };
-}
-function worksheetBlocks(doc) {
-  const head = [
-    {text:doc.title,align:'center',size:1.4,bold:true,after:9},
-    ...(doc.date ? [{text:doc.date,align:'right',size:.9,after:3}] : []),
-    ...(doc.names ? [{text:doc.names,align:'right',after:7}] : []),
-    {text:doc.instruction,after:10}
-  ];
-  const blocks = [{items:head}];
-  for (const [i,row] of doc.rows.entries()) {
-    blocks.push({items:[
-      ...(doc.includeJapanese ? [{text:(i + 1) + '.  ' + row.jp,after:3}] : []),
-      {text:(doc.includeJapanese ? '' : (i + 1) + '.  ') + row.words,english:true,after:2},
-      ...Array.from({length:doc.lines},(_,j) => ({line:true,after:j === doc.lines - 1 ? doc.gap : 0}))
-    ]});
-  }
-  if (doc.key) {
-    doc.rows.forEach((row,i) => {
-      const answer = {text:(i + 1) + '.  ' + row.answer,english:true,after:5};
-      if (i === 0) {
-        blocks.push({page:doc.separate,items:[
-          {text:'解答',bold:true,size:1.3,after:9,before:doc.separate ? 0 : 11},
-          answer
-        ]});
-      } else blocks.push({items:[answer]});
-    });
-  }
-  return blocks;
-}
-function canvasFont(doc,item) {
-  const stack = item.english ? '"' + doc.en + '",' + doc.jpStack : doc.jpStack;
-  return (item.bold || doc.bold ? '700 ' : '400 ') + item.sizePx + 'px ' + stack;
-}
-function wrapText(ctx,text,width) {
-  const pieces = text.match(/[\u3000-\u9fff\uff00-\uffef]|\s+|[^\s\u3000-\u9fff\uff00-\uffef]+/gu) || [];
-  const lines = [];
-  let line = '';
-  for (const piece of pieces) {
-    if (ctx.measureText(line + piece).width <= width) { line += piece; continue; }
-    if (line.trim()) { lines.push(line.trimEnd()); line = ''; }
-    if (!piece.trim()) continue;
-    for (const c of piece) {
-      if (line && ctx.measureText(line + c).width > width) { lines.push(line); line = ''; }
-      line += c;
-    }
-  }
-  if (line.trim()) lines.push(line.trimEnd());
-  return lines.length ? lines : [''];
-}
-function paginate(doc, blocks) {
-  const measure = document.createElement('canvas').getContext('2d');
-  const maxY = doc.height - doc.margin, width = doc.width - 2 * doc.margin;
-  const pages = [[]];
-  let y = doc.margin;
-  const nextPage = () => { pages.push([]); y = doc.margin; };
-  for (const {page,items} of blocks) {
-    const runs = items.flatMap(item => {
-      const sizePx = doc.size * (item.size || 1);
-      if (item.line) return [{line:true,height:18 + item.after,after:item.after}];
-      measure.font = canvasFont(doc,{...item,sizePx});
-      const lines = wrapText(measure,item.text,width - 2);
-      return lines.map((text,i) => ({
-        ...item,text,sizePx,before:i === 0 ? item.before || 0 : 0,
-        height:sizePx * 1.48 + (i === 0 ? item.before || 0 : 0) + (i === lines.length - 1 ? item.after : 0)
-      }));
-    });
-    const total = runs.reduce((sum,run) => sum + run.height,0);
-    if ((page || (y + total > maxY && total <= maxY - doc.margin)) && y > doc.margin) nextPage();
-    for (const run of runs) {
-      if (y + run.height > maxY && y > doc.margin) nextPage();
-      pages.at(-1).push({...run,y});
-      y += run.height;
-    }
-  }
-  return pages;
-}
-function drawPage(canvas, doc, runs, scale) {
-  canvas.width = Math.ceil(doc.width * scale);
-  canvas.height = Math.ceil(doc.height * scale);
-  const ctx = canvas.getContext('2d',{alpha:false});
-  ctx.setTransform(canvas.width / doc.width,0,0,canvas.height / doc.height,0,0);
-  ctx.fillStyle = 'white';
-  ctx.fillRect(0,0,doc.width,doc.height);
-  ctx.fillStyle = '#171717';
-  ctx.strokeStyle = '#7d7d7d';
-  ctx.lineWidth = .62;
-  ctx.textBaseline = 'alphabetic';
-  for (const run of runs) {
-    if (run.line) {
-      ctx.beginPath();
-      ctx.moveTo(doc.margin,run.y + 15);
-      ctx.lineTo(doc.width - doc.margin,run.y + 15);
-      ctx.stroke();
-      continue;
-    }
-    ctx.font = canvasFont(doc,run);
-    ctx.textAlign = run.align || 'left';
-    const x = run.align === 'center' ? doc.width / 2 : run.align === 'right' ? doc.width - doc.margin : doc.margin;
-    ctx.fillText(run.text,x,run.y + run.before + run.sizePx * 1.07);
-  }
-}
-function previewWorksheet(message = '') {
-  $('scaleOut').value = $('scale').value + '%';
-  $('gapOut').value = $('gap').value + 'mm';
-  $('keyPlace').disabled = !$('wsAnswers').checked;
-  for (const id of exportButtons) $(id).disabled = !mixedQuestions.length;
-  if (previewFrame) cancelAnimationFrame(previewFrame);
-  if (!mixedQuestions.length) {
-    worksheet = layout = null;
-    $('preview').textContent = message || 'ワークシートに載せる問題を選んでください。';
-    $('previewCount').textContent = '';
-    return;
-  }
-  worksheet = currentWorksheet();
-  layout = paginate(worksheet,worksheetBlocks(worksheet));
-  const doc = worksheet, pages = layout;
-  $('previewCount').textContent = $('paper').value + '・' + doc.rows.length + '問・' + pages.length + 'ページ';
-  previewFrame = requestAnimationFrame(() => {
-    previewFrame = 0;
-    const figures = pages.map((page,i) => {
-      const figure = document.createElement('figure'), canvas = document.createElement('canvas');
-      const caption = document.createElement('figcaption');
-      figure.className = 'sheet-preview';
-      figure.style.maxWidth = Math.round(doc.width) + 'px';
-      canvas.setAttribute('role','img');
-      canvas.setAttribute('aria-label','ワークシート ' + (i + 1) + 'ページ');
-      drawPage(canvas,doc,page,1.35);
-      caption.textContent = (i + 1) + ' / ' + pages.length + ' ページ';
-      figure.append(canvas,caption);
-      return figure;
-    });
-    $('preview').replaceChildren(...figures);
-  });
-}
-function pageJpegs(doc, pages) {
-  const canvas = document.createElement('canvas');
-  const images = pages.map(runs => {
-    drawPage(canvas,doc,runs,2.35);
-    return {url:canvas.toDataURL('image/jpeg',.93),width:canvas.width,height:canvas.height};
-  });
-  canvas.width = canvas.height = 1;
-  return images;
-}
-function pdfFile(doc, pages) {
-  const jpeg = pageJpegs(doc,pages);
-  const chunks = [], offsets = [0];
-  let position = 0;
-  const write = part => {
-    const bytes = typeof part === 'string' ? utf8.encode(part) : part;
-    chunks.push(bytes);
-    position += bytes.length;
-  };
-  const object = (id, body) => {
-    offsets[id] = position;
-    write(id + ' 0 obj\n');
-    for (const part of body) write(part);
-    write('\nendobj\n');
-  };
-  const width = doc.width.toFixed(3), height = doc.height.toFixed(3);
-  write('%PDF-1.4\n');
-  write(new Uint8Array([37,226,227,207,211,10]));
-  object(1,['<< /Type /Catalog /Pages 2 0 R >>']);
-  object(2,['<< /Type /Pages /Count ' + jpeg.length + ' /Kids [' + jpeg.map((_,i) => (3 + i * 3) + ' 0 R').join(' ') + '] >>']);
-  jpeg.forEach((image,i) => {
-    const id = 3 + i * 3;
-    object(id,['<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ' + width + ' ' + height + '] /Resources << /XObject << /Sheet ' + (id + 2) + ' 0 R >> >> /Contents ' + (id + 1) + ' 0 R >>']);
-    const content = 'q\n' + width + ' 0 0 ' + height + ' 0 0 cm\n/Sheet Do\nQ\n';
-    object(id + 1,['<< /Length ' + content.length + ' >>\nstream\n' + content + 'endstream']);
-    const encoded = atob(image.url.split(',')[1]);
-    const bytes = Uint8Array.from(encoded,c => c.charCodeAt(0));
-    object(id + 2,[
-      '<< /Type /XObject /Subtype /Image /Width ' + image.width + ' /Height ' + image.height + ' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ' + bytes.length + ' >>\nstream\n',
-      bytes,'\nendstream'
-    ]);
-  });
-  const xref = position;
-  write('xref\n0 ' + offsets.length + '\n0000000000 65535 f \n');
-  offsets.slice(1).forEach(offset => write(String(offset).padStart(10,'0') + ' 00000 n \n'));
-  write('trailer\n<< /Size ' + offsets.length + ' /Root 1 0 R >>\nstartxref\n' + xref + '\n%%EOF\n');
-  return new Blob(chunks,{type:'application/pdf'});
-}
-function escapeXml(value) {
-  return String(value).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\ufffe\uffff]/g,'')
-    .replace(/[&<>"']/g,c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
-}
-function zipStore(files) {
-  const chunks = [], central = [];
-  let offset = 0, centralSize = 0;
-  function header(size) {
-    const bytes = new Uint8Array(size), view = new DataView(bytes.buffer);
-    return {bytes,u:(p,x) => view.setUint16(p,x,true),d:(p,x) => view.setUint32(p,x,true)};
-  }
-  function crc(bytes) {
-    let c = 0xffffffff;
-    for (const byte of bytes) {
-      c ^= byte;
-      for (let i = 0; i < 8; i++) c = (c >>> 1) ^ ((c & 1) ? 0xedb88320 : 0);
-    }
-    return (c ^ 0xffffffff) >>> 0;
-  }
-  for (const [name,text] of Object.entries(files)) {
-    const n = utf8.encode(name), bytes = utf8.encode(text), sum = crc(bytes);
-    const local = header(30), directory = header(46);
-    local.d(0,0x04034b50); local.u(4,20); local.u(6,2048); local.u(12,33);
-    local.d(14,sum); local.d(18,bytes.length); local.d(22,bytes.length); local.u(26,n.length);
-    directory.d(0,0x02014b50); directory.u(4,20); directory.u(6,20); directory.u(8,2048); directory.u(14,33);
-    directory.d(16,sum); directory.d(20,bytes.length); directory.d(24,bytes.length); directory.u(28,n.length); directory.d(42,offset);
-    chunks.push(local.bytes,n,bytes);
-    central.push(directory.bytes,n);
-    offset += 30 + n.length + bytes.length;
-    centralSize += 46 + n.length;
-  }
-  const end = header(22), count = Object.keys(files).length;
-  end.d(0,0x06054b50); end.u(8,count); end.u(10,count); end.d(12,centralSize); end.d(16,offset);
-  return new Blob([...chunks,...central,end.bytes],{type:wordMime});
-}
-const wordMime = 'application/vnd.openxmlformats-officedocument.wordprocessingml.document';
-function wordFile(doc) {
-  const twips = pts => Math.round(pts * 20);
-  const blocks = worksheetBlocks(doc);
-  const body = blocks.map(({page,items}) => items.map((item,i) => {
-    const border = '<w:bottom w:val="single" w:sz="4" w:space="1" w:color="777777"/>';
-    const between = '<w:between w:val="single" w:sz="4" w:space="1" w:color="777777"/>';
-    const properties = (i < items.length - 1 ? '<w:keepNext/>' : '') +
-      (page && i === 0 ? '<w:pageBreakBefore/>' : '') +
-      (item.line ? '<w:pBdr>' + border + between + '</w:pBdr>' : '') +
-      '<w:spacing w:before="' + twips(item.before || 0) + '" w:after="' + twips(item.after) +
-      '" w:line="' + (item.line ? 340 : 300) + '" w:lineRule="' + (item.line ? 'exact' : 'auto') + '"/>' +
-      (item.align ? '<w:jc w:val="' + item.align + '"/>' : '');
-    const size = Math.round(doc.size * (item.size || 1) * 2);
-    const en = escapeXml(item.english ? doc.en : doc.jp), jp = escapeXml(doc.jp);
-    return '<w:p><w:pPr>' + properties + '</w:pPr><w:r><w:rPr><w:rFonts w:ascii="' + en + '" w:hAnsi="' + en + '" w:eastAsia="' + jp + '"/>' +
-      (item.bold || doc.bold ? '<w:b/>' : '') + '<w:sz w:val="' + size + '"/><w:szCs w:val="' + size +
-      '"/><w:lang w:val="en-US" w:eastAsia="ja-JP"/></w:rPr><w:t xml:space="preserve">' +
-      escapeXml(item.text || ' ') + '</w:t></w:r></w:p>';
-  }).join('')).join('');
-  const m = twips(doc.margin);
-  const section = '<w:sectPr><w:pgSz w:w="' + twips(doc.width) + '" w:h="' + twips(doc.height) + '"' +
-    (doc.landscape ? ' w:orient="landscape"' : '') + '/><w:pgMar w:top="' + m + '" w:right="' + m +
-    '" w:bottom="' + m + '" w:left="' + m + '" w:header="0" w:footer="0" w:gutter="0"/></w:sectPr>';
-  const decl = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
-  return zipStore({
-    '[Content_Types].xml':decl + '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>',
-    '_rels/.rels':decl + '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>',
-    'word/document.xml':decl + '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>' + body + section + '</w:body></w:document>'
-  });
-}
-function physicalPage(doc) {
-  return '@page {size:' + doc.width + 'pt ' + doc.height + 'pt; margin:0}';
-}
-function browserPrint(doc,pages) {
-  $('pageStyle').textContent = physicalPage(doc);
-  $('printPages').replaceChildren(...pages.map(runs => {
-    const container = document.createElement('div'), canvas = document.createElement('canvas');
-    container.className = 'printed-page';
-    canvas.style.width = doc.width.toFixed(2) + 'pt';
-    canvas.style.height = (doc.height - .8).toFixed(2) + 'pt';
-    drawPage(canvas,doc,runs,2);
-    container.append(canvas);
-    return container;
-  }));
-  window.print();
-}
-function printHtml(doc,pages) {
-  const imgs = pageJpegs(doc,pages).map(({url},i) => '<img src="' + url + '" alt="ワークシート ' + (i + 1) + 'ページ">').join('\n');
-  return '<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>' +
-    escapeXml(doc.title) + '</title><style>' + physicalPage(doc) + 'body{margin:0;background:#e8e8ef}img{width:min(100%,' +
-    doc.width.toFixed(2) + 'pt);height:auto;display:block;margin:8px auto}@media print{img{width:100%;height:' +
-    (doc.height - .8).toFixed(2) + 'pt;margin:0;break-after:page}img:last-child{break-after:auto}}</style><body>' + imgs + '</' + 'body></html>';
-}
-function runExport(action, success) {
-  if (!worksheet || !layout) return;
-  const doc = worksheet, pages = layout;
-  try {
-    action(doc,pages);
-    $('exportStatus').textContent = success;
-  } catch (e) {
-    $('exportStatus').textContent = '出力できませんでした。問題数を減らして、もう一度お試しください。';
-  }
-}
-
-$('wsSet').onchange = () => chooseWorksheet();
-$('wsCount').oninput = () => chooseWorksheet();
-$('wsOrder').onchange = () => chooseWorksheet();
-$('drawAgain').onclick = () => chooseWorksheet(true);
-$('mixAgain').onclick = () => { mixWorksheet(); previewWorksheet(); };
-$('resetStudio').onclick = () => {
-  for (const [id,value,checked] of defaults) {
-    $(id).value = value;
-    $(id).checked = checked;
-  }
-  $('wsSet').value = $('quizSet').value;
-  chooseWorksheet();
-};
-for (const [id] of defaults) {
-  if (['wsCount','wsOrder'].includes(id)) continue;
-  $(id).addEventListener('input',() => {
-    if (id === 'lower') mixWorksheet();
-    $('exportStatus').textContent = '';
-    previewWorksheet();
-  });
-}
-$('pdfBtn').onclick = () => runExport((doc,pages) => download(pdfFile(doc,pages),'application/pdf',safeTitle(doc.title) + '.pdf'),'PDFのダウンロードを開始しました。');
-$('wordBtn').onclick = () => runExport(doc => download(wordFile(doc),wordMime,safeTitle(doc.title) + '.docx'),'Wordのダウンロードを開始しました。');
-$('printBtn').onclick = () => runExport(browserPrint,'');
-$('htmlBtn').onclick = () => runExport((doc,pages) => download(printHtml(doc,pages),'text/html;charset=utf-8',safeTitle(doc.title) + '.html'),'印刷用HTMLのダウンロードを開始しました。');
-window.addEventListener('afterprint',() => { $('printPages').replaceChildren(); });
-
-try { localStorage.setItem(storageKey + '-test','1'); localStorage.removeItem(storageKey + '-test'); }
-catch (e) { storageOK = false; }
-refreshSets();
-startRound();
-updateStorage();
-fullUpdate();
 </script>
-</body>
-</html>
+
+</body></html>
